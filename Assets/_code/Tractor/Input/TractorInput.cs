@@ -133,6 +133,15 @@ namespace Tractor
         bool waitParkingLightsButtonRelease = false;
         bool waitHeadLightsButtonRelease = false;
 
+        void Awake()
+        {
+#if UNITY_EDITOR
+            useKeyboard = true;
+#else
+            useKeyboard = false;
+#endif
+        }
+
         void Start()
         {
             inputController = InputController.Instance;
