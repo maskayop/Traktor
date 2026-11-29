@@ -11,7 +11,9 @@ GameObject:
   - component: {fileID: 5519714543568308836}
   - component: {fileID: 6883714274315673226}
   - component: {fileID: 3818146139882457662}
-  m_Layer: 0
+  - component: {fileID: -3497729141680510388}
+  - component: {fileID: -8527359048318233946}
+  m_Layer: 8
   m_Name: Shovel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -90,3 +92,45 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &-3497729141680510388
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4499911617423978683}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -6252674618461805595, guid: 42a6b3418e75e7f4a85b6ccbb544d53f, type: 3}
+--- !u!205 &-8527359048318233946
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4499911617423978683}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0.33414316, y: 0.17717308, z: 0.040601254}
+  m_Size: 1.1222522
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.02
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 3818146139882457662}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0

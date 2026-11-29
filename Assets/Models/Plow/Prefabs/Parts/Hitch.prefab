@@ -11,7 +11,8 @@ GameObject:
   - component: {fileID: 8793322267396176897}
   - component: {fileID: 8677430148798402691}
   - component: {fileID: 8437407576684336555}
-  m_Layer: 0
+  - component: {fileID: -5422615252193399159}
+  m_Layer: 8
   m_Name: Hitch
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -90,3 +91,23 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!205 &-5422615252193399159
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 113960208355816877}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: -0.0014635324, y: 0.05532597, z: -0.22240049}
+  m_Size: 0.75559366
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.01
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 8437407576684336555}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
