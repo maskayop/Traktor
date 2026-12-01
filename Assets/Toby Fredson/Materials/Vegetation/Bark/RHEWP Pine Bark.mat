@@ -15,7 +15,6 @@ Material:
   - _SPECULARHIGHLIGHTS_OFF
   - _WINDTYPE_GENTLEBREEZE
   m_InvalidKeywords:
-  - _MASKROOTS_ON
   - _METALLICGLOSSMAP
   - _NORMALMAPBASEDSNOW_ON
   - _PIVOTSWAY_ON
@@ -146,7 +145,7 @@ Material:
     - _HeightMax: 1
     - _IsBark: 1
     - _LODTerrain: 1
-    - _MaskRoots: 1
+    - _MaskRoots: 0
     - _MaskRootsAuto: 0
     - _Metallic: 0
     - _MetallicIntensity: 0
