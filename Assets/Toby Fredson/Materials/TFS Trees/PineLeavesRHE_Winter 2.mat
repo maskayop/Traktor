@@ -9,17 +9,21 @@ Material:
   m_PrefabAsset: {fileID: 0}
   m_Name: PineLeavesRHE_Winter 2
   m_Shader: {fileID: 4800000, guid: 6f53b8cb323b0614c82237d5b033019f, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
-  - _LEAFFLUTTER_ON
-  - _SELFSHADINGVERTEXCOLOR_ON
-  - _SPECULARBACKFACEOCCLUSION1_ON
   - _WINDTYPE_GENTLEBREEZE
   m_InvalidKeywords:
   - _ALPHATEST_ON
   - _BRANCHMASKR_ON
+  - _LEAFFLUTTER_ON
   - _LIGHTDETECTBACKFACE_ON
+  - _MASKROOTS_ON
   - _METALLICGLOSSMAP
   - _PIVOTSWAY_ON
+  - _SEASONVERTEXCOLORR_ON
+  - _SELFSHADINGVERTEXCOLOR_ON
+  - _SPECULARBACKFACEOCCLUSION1_ON
   - _SPECULARONOFF_ON
   - _TOGGLESWITCH0_ON
   - _TRANSLUCENCYTREETANGENTS_ON
@@ -29,11 +33,12 @@ Material:
   m_CustomRenderQueue: -1
   stringTagMap: {}
   disabledShaderPasses: []
+  m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
     - _AlbedoMap:
-        m_Texture: {fileID: 2800000, guid: 15c24ad571d41a04aa396b691da2d694, type: 3}
+        m_Texture: {fileID: 2800000, guid: d3044460a678cd940a3b98fac27ce96b, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
@@ -92,6 +97,10 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _SecondaryNormalMapCustomNormals:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _SpecularMap:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -102,6 +111,10 @@ Material:
         m_Offset: {x: 0, y: 0}
     - _WindNoise:
         m_Texture: {fileID: 2800000, guid: b77f7b8226e9ef748a6e3a9c7a1b77f6, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _WindNoiseMap:
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _texcoord:
@@ -122,15 +135,23 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _ADVANCEDSETTINGS: 0
     - _AlbedoLightness: 1
     - _AlphaClip: 1.4
+    - _AlphaClipping: 0.4
     - _AlphaCutoff: 0.5
     - _AmbientOcclusion: 1
     - _AmbientOcclusionIntensity: 1
     - _AnimateNormal: 0
     - _BendAmount: 1
+    - _BendAmountGrass: 1
+    - _BendRadius: 1
     - _BranchBending: 1
+    - _BranchFoldStrength: 0.5
     - _BranchMaskR: 1
+    - _BranchMaskRadious: 0.5
+    - _BranchMaskScale: 0.1
+    - _BranchSwayPower: 1
     - _BranchWindLarge: 1
     - _BranchWindSmall: 5
     - _BumpScale: 1
@@ -139,46 +160,96 @@ Material:
     - _Culling: 0
     - _Cutoff: 0.2
     - _Cutout: 0.4
+    - _DEBUGComputeVertexColors: 0
+    - _DEBUGVertexA: 0
+    - _DEBUGVertexB: 0
+    - _DEBUGVertexG: 0
+    - _DEBUGVertexR: 0
+    - _DEBUGVertexRGBA: 0
+    - _DEBUGVisualizeWindMask: 0
+    - _DEBUGWINDMASK: 0
     - _DetailNormalMapScale: 1
+    - _DownwardStrength: -0.5
     - _DryLeavesOffset: 1
     - _DryLeavesScale: 0
     - _DstBlend: 0
     - _EdgeFlutterInfluence: 0.25
+    - _EmissionIntensity: 0
     - _EnableLeafTurbulence: 0
     - _EnableTransFade: 0
     - _EnvironmentReflections: 1
+    - _FACERENDERING: 0
     - _FadeOutWind: 0
+    - _FlutterPower: 1
+    - _FlutterSize: 10
+    - _FlutterTangentMode: 0
     - _GlobalFlutterIntensity: 7
     - _GlobalWindPower: 4
     - _GlobalWindStrength: 1
     - _GlossMapScale: 1
     - _Glossiness: 0.5
     - _GlossyReflections: 1
+    - _GrassSwayPowerGentleWind: 1
     - _Hardness: 1
+    - _HeightMax: 1
     - _IsBark: 0
     - _LODTerrain: 1
+    - _LargeNoiseIintensity: 1
     - _LeafColorvariatoion: 5
     - _LeafFlutter: 1
+    - _LeafInteraction: 0
     - _LeafTurbulence: 0.02
     - _LightDetectBackface: 1
+    - _LightDetectFrontface: 0
+    - _MaskRoots: 1
+    - _MaskRootsAuto: 0
     - _Metallic: 0
+    - _MobileShadingWorldUp: 0
     - _Mode: 0
+    - _MotionBendingGentleRandom: 0.1
+    - _MotionFlutterIntensity: 1
     - _NormalBackFaceFixBranch: 0
     - _NormalIntenisty: 1
     - _NormalIntensity: 1
+    - _NormalMapBasedSnow: 0
     - _NormalizeSeasons: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.02
+    - _PhysicsInteraction: 0
+    - _PhysicsWind: 0
+    - _PivotRandomness: 1
+    - _PivotRandomnessStrength: 0.5
     - _PivotSway: 1
+    - _QuadScaterScale: 1
+    - _QuadScatterIntensity: 1
+    - _QuadScatterOnlybasiccards: 0
+    - _QuadScatterWorldNormals: 0
     - _QueueControl: 0
     - _QueueOffset: 0
     - _Radius: 1
+    - _RandomColorScale: 1
+    - _RandomContrast: 0.3
     - _ReceiveShadows: 1
+    - _RootsHardness: 1
+    - _RootsPosition: 0
+    - _RootsRadius: 2
+    - _SAVEPERFORMANCEDeactivateWind: 0
+    - _SEASONSETTINGS: 0
+    - _SHADINGSETTINGS: 0
     - _SeasonChangeGlobal: -2
+    - _SeasonVertexColorR: 1
+    - _SecondaryNormalIntensity: 0
+    - _SecondaryNormalScale: 0
     - _SelfShadingVertexColor: 1
     - _Shininess: 0.1
+    - _SkipBranchWindCloth: 0
     - _SmoothnessIntensity: 1
     - _SmoothnessTextureChannel: 0
+    - _SnowMaskVertexR: 0
+    - _SnowOffset: -5
+    - _SnowScale: 20
+    - _SnowValue: 1
+    - _SpecularBackfaceOcclusion: 0
     - _SpecularBackfaceOcclusion1: 1
     - _SpecularBias: -7.02
     - _SpecularHighlights: 1
@@ -192,6 +263,17 @@ Material:
     - _SrcBlend: 1
     - _StrongWindSpeed: 1
     - _SwitchVGreenToRGBA: 0
+    - _TBCVMapIntenisty: 2
+    - _TBCVMapOffset: -0.35
+    - _TBCVOnUsesNoiseMap: 0
+    - _TBRCMapIntenisty: 1.6
+    - _TBRCMapOffset: -0.3
+    - _TBRCOnUsesNoiseMap: 0
+    - _TBRCWoldScale: 2
+    - _TEXTUREMAPS: 0
+    - _TEXTUREMAPS1: 0
+    - _TEXTURESETTINGS: 0
+    - _TTFETREEFOLIAGESHADER: 0
     - _TimeOffset: 0.25
     - _ToggleSwitch0: 1
     - _TransAmbient: 0.1
@@ -204,24 +286,33 @@ Material:
     - _TranslucencyRange: 1
     - _TranslucencyStrength: 1
     - _TranslucencyTreeTangents: 1
+    - _TrunkHeightandThickness: 0.01
     - _TumbleFrequency: 1
     - _TumbleStrength: 0.002
     - _UVSec: 0
     - _VertexAo: 0
     - _VertexAointensity: 0
+    - _VertexColorPower: 1
     - _VertexLighting: 1.2
     - _VertexShadow: 0.4
     - _ViewDependency: 0.7
+    - _WINDMASKSETTINGS1: 0
+    - _WindAmplitude: 0
     - _WindAngley: 100
     - _WindDirection: 1.569
+    - _WindFrequency: 1
     - _WindPower: 0.89
     - _WindScale: 1
     - _WindType: 0
     - _WorldFrequency: 0.04
     - _ZWrite: 1
+    - _ZaWorldoScale: 1
     - __dirty: 1
     m_Colors:
     - _AlbedoColor: {r: 1, g: 1, b: 1, a: 0}
+    - _AlbedoColor2: {r: 0, g: 0, b: 0, a: 0}
+    - _BendAxis: {r: 0, g: 0, b: 1, a: 0}
+    - _BendDirection: {r: 1, g: 0.5, b: 1, a: 0}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _DryLeafColor: {r: 0.8773585, g: 0.47242367, b: 0.21933955, a: 0}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
@@ -229,4 +320,6 @@ Material:
     - _MainColor: {r: 0.3921568, g: 0.3921568, b: 0.3921568, a: 1}
     - _SpecularColor: {r: 0.3921568, g: 0.3921568, b: 0.3921568, a: 1}
     - _TranslucencyColor: {r: 1, g: 1, b: 1, a: 0}
+    - _WindAxis: {r: 0, g: 0, b: 1, a: 0}
   m_BuildTextureStacks: []
+  m_AllowLocking: 1
