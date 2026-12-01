@@ -339,8 +339,8 @@ LODGroup:
   serializedVersion: 3
   m_LocalReferencePoint: {x: 0.98337555, y: -1.9172225, z: 1.1112077}
   m_Size: 32.487686
-  m_FadeMode: 0
-  m_AnimateCrossFading: 0
+  m_FadeMode: 1
+  m_AnimateCrossFading: 1
   m_LastLODIsBillboard: 0
   m_LODs:
   - screenRelativeHeight: 0.40329015
@@ -355,7 +355,7 @@ LODGroup:
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 3282503930999866920}
-  - screenRelativeHeight: 0.015
+  - screenRelativeHeight: 0.025
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 4962379240260357238}

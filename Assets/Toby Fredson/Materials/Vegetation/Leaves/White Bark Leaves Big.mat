@@ -17,7 +17,11 @@ Material:
   - _ALPHATEST_ON
   - _BRANCHMASKR_ON
   - _GRASSINTERACTION_ON
+  - _LIGHTDETECTBACKFACE_ON
+  - _MASKROOTS_ON
   - _PIVOTSWAY_ON
+  - _SELFSHADINGVERTEXCOLOR_ON
+  - _SPECULARBACKFACEOCCLUSION_ON
   - _WINDMOTIONSCALEMASK_ON
   m_LightmapFlags: 5
   m_EnableInstancingVariants: 0
@@ -116,8 +120,8 @@ Material:
     m_Ints: []
     m_Floats:
     - _ADVANCEDSETTINGS: 0
-    - _AlphaClip: 0.6
-    - _AlphaClipping: 0.4
+    - _AlphaClip: 1
+    - _AlphaClipping: 0.5
     - _AlphaCutoff: 0.5
     - _AmbientOcclusionIntensity: 1
     - _BackfaceCulling: 0
@@ -173,7 +177,7 @@ Material:
     - _MotionBendingGentleRandom: 0.1
     - _MotionFlutterIntensity: 1
     - _NormalBackFaceFixBranch: 0
-    - _NormalIntenisty: 0.65
+    - _NormalIntenisty: 1
     - _NormalMapBasedSnow: 0
     - _NormalizeSeasons: 1
     - _OcclusionStrength: 1
