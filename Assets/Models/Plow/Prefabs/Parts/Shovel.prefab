@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3818146139882457662}
   - component: {fileID: -3497729141680510388}
   - component: {fileID: -8527359048318233946}
+  - component: {fileID: 1215434020594437025}
   m_Layer: 8
   m_Name: Shovel
   m_TagString: Untagged
@@ -134,3 +135,17 @@ LODGroup:
     - renderer: {fileID: 3818146139882457662}
   m_Enabled: 1
   m_GlobalIlluminationLOD: 0
+--- !u!114 &1215434020594437025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4499911617423978683}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78ca14dcf85ce66428d684fd53484216, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlowBrushTest
+  fieldPainter: {fileID: 0}
+  brushRadius: 1
