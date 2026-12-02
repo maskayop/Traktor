@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &113960208355816877
+--- !u!1 &7846771053893251093
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,24 +8,24 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 8793322267396176897}
-  - component: {fileID: 8677430148798402691}
-  - component: {fileID: 8437407576684336555}
-  - component: {fileID: -5422615252193399159}
+  - component: {fileID: 1242570221539810520}
+  - component: {fileID: 3167211810644065701}
+  - component: {fileID: 1075852669654873591}
+  - component: {fileID: 7772947474426963080}
   m_Layer: 8
-  m_Name: Hitch
+  m_Name: Wheel Arm Hydraulic Piston
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &8793322267396176897
+--- !u!4 &1242570221539810520
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 113960208355816877}
+  m_GameObject: {fileID: 7846771053893251093}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -34,21 +34,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &8677430148798402691
+--- !u!33 &3167211810644065701
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 113960208355816877}
-  m_Mesh: {fileID: -830902326755148380, guid: 42a6b3418e75e7f4a85b6ccbb544d53f, type: 3}
---- !u!23 &8437407576684336555
+  m_GameObject: {fileID: 7846771053893251093}
+  m_Mesh: {fileID: 1380287688747919587, guid: 42a6b3418e75e7f4a85b6ccbb544d53f, type: 3}
+--- !u!23 &1075852669654873591
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 113960208355816877}
+  m_GameObject: {fileID: 7846771053893251093}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -91,16 +91,16 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!205 &-5422615252193399159
+--- !u!205 &7772947474426963080
 LODGroup:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 113960208355816877}
+  m_GameObject: {fileID: 7846771053893251093}
   serializedVersion: 3
-  m_LocalReferencePoint: {x: -0.0014635324, y: 0.05532597, z: -0.22240049}
-  m_Size: 0.75559366
+  m_LocalReferencePoint: {x: -0.1535238, y: -0.00000007636845, z: 0}
+  m_Size: 0.34015888
   m_FadeMode: 0
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
@@ -108,6 +108,6 @@ LODGroup:
   - screenRelativeHeight: 0.01
     fadeTransitionWidth: 0
     renderers:
-    - renderer: {fileID: 8437407576684336555}
+    - renderer: {fileID: 1075852669654873591}
   m_Enabled: 1
   m_GlobalIlluminationLOD: 0
