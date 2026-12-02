@@ -8,8 +8,6 @@
 //----------------------------------------------
 
 using UnityEngine;
-using System.Collections;
-using System.Collections.Generic;
 
 /// <summary>
 /// A specialized component for attaching truck trailers to vehicles. 
@@ -19,25 +17,24 @@ using System.Collections.Generic;
 /// the trailer attaches to the vehicle.
 /// </summary>
 [AddComponentMenu("BoneCracker Games/Realistic Car Controller Pro/Other Addons/RCCP Trailer Attacher")]
-public class RCCP_TrailerAttacher : RCCP_Component {
-
+public class RCCP_TrailerAttacher : RCCP_Component
+{
     private RCCP_TrailerController _trailer;
     private BoxCollider trigger;
 
     /// <summary>
     /// If this is on a trailer, returns the RCCP_TruckTrailer component for that trailer.
     /// </summary>
-    public RCCP_TrailerController Trailer {
-
-        get {
-
+    public RCCP_TrailerController Trailer
+    {
+        get
+        {
             if (_trailer == null)
                 _trailer = GetComponentInParent<RCCP_TrailerController>(true);
 
             return _trailer;
 
         }
-
     }
 
     /// <summary>
@@ -46,8 +43,8 @@ public class RCCP_TrailerAttacher : RCCP_Component {
     [Tooltip("Reference to the trailer currently attached via this attacher (null if none).")]
     public RCCP_TrailerController attachedTrailer;
 
-    private void OnTriggerEnter(Collider col) {
-
+    private void OnTriggerEnter(Collider col)
+    {
         // Check if the other collider has a trailer attacher.
         if (!col.gameObject.TryGetComponent<RCCP_TrailerAttacher>(out var otherAttacher))
             return;
@@ -62,11 +59,10 @@ public class RCCP_TrailerAttacher : RCCP_Component {
         // If our side belongs to a vehicle (CarController != null), let the other trailer attach.
         if (CarController)
             otherAttacher.Trailer.AttachTrailer(CarController);
-
     }
 
-    private void Reset() {
-
+    private void Reset()
+    {
         // Prepare the attacher's default collider settings.
         gameObject.layer = LayerMask.NameToLayer("Ignore Raycast");
 
@@ -80,28 +76,16 @@ public class RCCP_TrailerAttacher : RCCP_Component {
 
         if (attachedToVehicle)
             trigger.size = new Vector3(.2f, .75f, .1f);
-
     }
 
     // ---------------------------------------------
     // GIZMO DRAWING
     // ---------------------------------------------
-    private void OnDrawGizmos() {
-
-        // Only draw if we actually have a BoxCollider
-        if (TryGetComponent<BoxCollider>(out var box) && box.isTrigger) {
-
-            // Save current Gizmos matrix, then match it to our collider's transform.
-            Gizmos.matrix = box.transform.localToWorldMatrix;
-
-            // Set a color for the gizmo (e.g., green).
-            Gizmos.color = Color.green;
-
-            // Draw a wireframe cube matching the BoxCollider center & size.
-            Gizmos.DrawWireCube(box.center, box.size);
-
-        }
-
+    void OnDrawGizmos()
+    {
+        Gizmos.color = new Color(1f, 0.64f, 0f, 0.2f);
+        Gizmos.DrawSphere(transform.position, 0.05f);
+        Gizmos.color = Color.orange;
+        Gizmos.DrawWireSphere(transform.position, 0.05f);
     }
-
 }

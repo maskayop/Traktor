@@ -697,15 +697,11 @@ public class RCCP_TrailerController : RCCP_GenericComponent
     // ---------------------------------------------
     // GIZMO DRAWING
     // ---------------------------------------------
-    private void OnDrawGizmos()
+    void OnDrawGizmos()
     {
-
-        // Set a color for the gizmo (e.g., green).
+        Gizmos.color = new Color(0f, 1f, 0f, 0.2f);
+        Gizmos.DrawSphere(TrailerConnectionPoint.position, 0.05f);
         Gizmos.color = Color.green;
-
-        // Draw a wireframe cube matching the BoxCollider center & size.
-        Gizmos.DrawSphere(TrailerConnectionPoint.position, .2f);
-
+        Gizmos.DrawWireSphere(TrailerConnectionPoint.position, 0.05f);
     }
-
 }
