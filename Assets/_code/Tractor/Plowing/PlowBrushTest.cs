@@ -1,20 +1,23 @@
 using UnityEngine;
 
-public class PlowBrushTest : MonoBehaviour
+namespace Tractor
 {
-    public PlowFieldPainter fieldPainter;
-    public float brushRadius = 2f;
-
-    void Update()
+    public class PlowBrushTest : MonoBehaviour
     {
-        if (fieldPainter == null) return;
+        public PlowFieldPainter fieldPainter;
+        public float brushRadius = 2f;
 
-        // Проверяем, что бокс над полем (рейкаст вниз)
-        if (Physics.Raycast(transform.position, Vector3.down, out RaycastHit hit, 5f))
+        void Update()
         {
-            if (hit.collider.gameObject == fieldPainter.gameObject)
+            if (fieldPainter == null) return;
+
+            // Проверяем, что бокс над полем (рейкаст вниз)
+            if (Physics.Raycast(transform.position, Vector3.down, out RaycastHit hit, 5f))
             {
-                fieldPainter.PaintAt(hit.point, brushRadius);
+                if (hit.collider.gameObject == fieldPainter.gameObject)
+                {
+                    fieldPainter.PaintAt(hit.point, brushRadius);
+                }
             }
         }
     }

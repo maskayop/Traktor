@@ -30,7 +30,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 20, y: 1, z: 10}
+  m_LocalScale: {x: 10, y: 1, z: 10}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -125,11 +125,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04ac87178165a234ca031d6ff7eec448, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tractor.PlowPainterTest
-  textureSize: 2048
+  shaderTextureProperty: _Blending_Map
+  textureSize: 1024
   updateInterval: 0.005
-  invertU: 1
-  invertV: 1
+  invertU: 0
+  invertV: 0
   swapUV: 0
   useManualSize: 0
-  manualSize: {x: 200, y: 100}
+  manualSize: {x: 100, y: 100}
   manualCenter: {x: 0, y: 0, z: 0}
+  paintColor:
+    serializedVersion: 2
+    rgba: 4278190080
