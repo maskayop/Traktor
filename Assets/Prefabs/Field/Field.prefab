@@ -126,8 +126,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tractor.PlowPainterTest
   shaderTextureProperty: _Blending_Map
-  textureSize: 1024
-  updateInterval: 0.005
+  textureSize: 2048
+  updateInterval: 0.01
   invertU: 0
   invertV: 0
   swapUV: 0
@@ -137,3 +137,4 @@ MonoBehaviour:
   paintColor:
     serializedVersion: 2
     rgba: 4278190080
+  feather: 0.5
