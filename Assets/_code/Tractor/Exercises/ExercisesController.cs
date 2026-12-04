@@ -34,6 +34,9 @@ namespace Tractor
 
         float currentExerciseTime = 0;
 
+        PlowFieldPainter activeField;
+        public PlowFieldPainter GetActiveField() => activeField;
+
         void Awake()
         {
             if (Instance != null)
@@ -294,6 +297,11 @@ namespace Tractor
             currentReport.columns[0].values.Add(FormatCurrentExerciseTime(currentExerciseTime));
             currentReport.columns[1].values.Add(resultString);
             currentReport.columns[2].values.Add(message);
+        }
+
+        public void SetActiveField(PlowFieldPainter field)
+        {
+            activeField = field;
         }
     }
 }

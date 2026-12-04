@@ -13,6 +13,8 @@ namespace Tractor
 
         TractorController tractorController;
 
+        PlowFieldPainter[] fields;
+
         void Awake()
         {
             if (Instance != null)
@@ -30,14 +32,14 @@ namespace Tractor
             Init();
         }
 
-        void Update()
-        {
-
-        }
-
         public void Init()
         {
             SetGameState(GameState.Menu);
+
+            fields = FindObjectsByType<PlowFieldPainter>();
+
+            foreach (PlowFieldPainter f in fields)
+                f.gameObject.SetActive(false);
         }
 
         public void SetTractorController(TractorController tc)

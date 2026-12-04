@@ -13,6 +13,11 @@ namespace Tractor
         public RCCP_TrailerController CurrentTrailer => currentTrailer;
         public bool HasTrailer() => currentTrailer != null;
 
+        bool isPlow = false;
+
+        RCCP_TrailerController lastTrailer;
+        PlowFieldPainter lastField;
+
         public bool HasVariable(string conditionName)
         {
             switch (conditionName)
@@ -47,6 +52,7 @@ namespace Tractor
 
             CheckTrailer();
             CheckAutoDetach();
+            UpdatePlowField();
         }
 
         void CheckTrailer()
@@ -72,7 +78,18 @@ namespace Tractor
 
         public void DetachTrailer()
         {
+            if (currentTrailer != null)
+            {
+                var plow = currentTrailer.GetComponent<Plow>();
+                if (plow != null)
+                    plow.SetFieldPainter(null);
+            }
+
             currentTrailer?.DetachTrailer();
+
+            // Явный сброс состояния плуга
+            isPlow = false;
+            lastField = null;
         }
 
         public void ForceDetachTrailer()
@@ -80,8 +97,16 @@ namespace Tractor
             // Сначала пробуем через currentTrailer
             if (currentTrailer != null)
             {
+                var plow = currentTrailer.GetComponent<Plow>();
+                if (plow != null)
+                    plow.SetFieldPainter(null);
+
                 currentTrailer.DetachTrailer();
                 currentTrailer = null;
+
+                // Явный сброс состояния плуга
+                isPlow = false;
+                lastField = null;
                 return;
             }
 
@@ -93,8 +118,65 @@ namespace Tractor
                 var attached = carController.OtherAddonsManager.TrailAttacher.attachedTrailer;
                 if (attached != null)
                 {
+                    var plow = attached.GetComponent<Plow>();
+                    if (plow != null)
+                        plow.SetFieldPainter(null);
+
                     attached.DetachTrailer();
                     carController.OtherAddonsManager.TrailAttacher.attachedTrailer = null;
+
+                    // Явный сброс состояния плуга
+                    isPlow = false;
+                    lastField = null;
+                }
+            }
+        }
+
+        public bool IsPlow() => isPlow;
+
+        public void SetFieldForPlow(PlowFieldPainter painter)
+        {
+            if (currentTrailer == null) return;
+
+            var plow = currentTrailer.GetComponent<Plow>();
+            if (plow != null)
+                plow.SetFieldPainter(painter);
+        }
+
+        void UpdatePlowField()
+        {
+            // Смена прицепа — обновляем isPlow и сразу назначаем поле
+            if (currentTrailer != lastTrailer)
+            {
+                lastTrailer = currentTrailer;
+                isPlow = currentTrailer != null && currentTrailer.GetComponent<Plow>() != null;
+
+                if (isPlow)
+                {
+                    var activeField = ExercisesController.Instance?.GetActiveField();
+                    var plow = currentTrailer.GetComponent<Plow>();
+                    if (plow != null)
+                        plow.SetFieldPainter(activeField);
+                    lastField = activeField;
+                }
+                else
+                {
+                    lastField = null;
+                }
+
+                return;
+            }
+
+            // Если прицеп — плуг, следим за сменой активного поля
+            if (isPlow)
+            {
+                var activeField = ExercisesController.Instance?.GetActiveField();
+                if (activeField != lastField)
+                {
+                    lastField = activeField;
+                    var plow = currentTrailer.GetComponent<Plow>();
+                    if (plow != null)
+                        plow.SetFieldPainter(activeField);
                 }
             }
         }

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8657942988444562732}
   - component: {fileID: 2482933664625716754}
   m_Layer: 8
-  m_Name: Wheel Rear
+  m_Name: Wheel Rear Collider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -25,12 +25,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1430998186237950274}
   serializedVersion: 2
-  m_LocalRotation: {x: -3.5527133e-15, y: 1, z: -0.00000008146035, w: 0}
-  m_LocalPosition: {x: -0.4053, y: 0.18, z: -1.2}
+  m_LocalRotation: {x: 0.000000040172097, y: 0.99830854, z: -0.00000010059996, w: -0.05813902}
+  m_LocalPosition: {x: 0.1837727, y: -0.36016867, z: -0.8146819}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4052288990614331785}
+  m_Father: {fileID: 2187624469774182677}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!146 &2482933664625716754
 WheelCollider:
@@ -113,7 +113,7 @@ GameObject:
   - component: {fileID: 4040495887990192717}
   - component: {fileID: 7079851989610881395}
   m_Layer: 8
-  m_Name: Wheel Abstract Front
+  m_Name: Wheel Abstract Front Collider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -127,12 +127,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6047883054108014115}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.00000008146035, y: 0.000000119209275, z: -3.5527133e-15, w: -1}
-  m_LocalPosition: {x: 0.5, y: 0.1, z: 1.868}
+  m_LocalRotation: {x: -0.00000005960466, y: 0.00000008940697, z: -4.618586e-15, w: -1}
+  m_LocalPosition: {x: 0.68774414, y: 0.09999983, z: 0.72216797}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4052288990614331785}
+  m_Father: {fileID: 46579904931236284}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!146 &7079851989610881395
 WheelCollider:
@@ -185,6 +185,7 @@ GameObject:
   - component: {fileID: 7166541007707093934}
   - component: {fileID: 8013357089567496074}
   - component: {fileID: 4066002151728214018}
+  - component: {fileID: 2404632874464250908}
   m_Layer: 8
   m_Name: Plow Trailer
   m_TagString: Untagged
@@ -385,6 +386,23 @@ MonoBehaviour:
   maxAngle: 40
   trailerConnectionPoint: {fileID: 8193189458390586845}
   allLights: []
+--- !u!114 &2404632874464250908
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6422114731120591985}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ef03d7e3c74f3647a4a87bad2490907, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tractor.Plow
+  plowBrushes:
+  - {fileID: 3216770987615356538}
+  - {fileID: 7553073742485916579}
+  - {fileID: 2358161163258260586}
+  - {fileID: 3843043157812190522}
 --- !u!1 &6835200255216895689
 GameObject:
   m_ObjectHideFlags: 0
@@ -413,11 +431,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 8657942988444562732}
-  - {fileID: 819335164296727914}
-  - {fileID: 6209964890131279335}
-  - {fileID: 4040495887990192717}
+  m_Children: []
   m_Father: {fileID: 448855783041765755}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6963129072721723652
@@ -431,7 +445,7 @@ GameObject:
   - component: {fileID: 819335164296727914}
   - component: {fileID: 5840265709840045652}
   m_Layer: 8
-  m_Name: Wheel Center
+  m_Name: Wheel Center Collider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -445,12 +459,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6963129072721723652}
   serializedVersion: 2
-  m_LocalRotation: {x: -3.5527133e-15, y: 1, z: -0.00000008146035, w: 0}
-  m_LocalPosition: {x: -0.7547, y: 0.071, z: 0.235}
+  m_LocalRotation: {x: -2.6645353e-15, y: 1, z: -0.000000103316054, w: -1.4999839e-22}
+  m_LocalPosition: {x: -0.5671386, y: 0.070999786, z: -0.9106446}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4052288990614331785}
+  m_Father: {fileID: 46579904931236284}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!146 &5840265709840045652
 WheelCollider:
@@ -502,7 +516,7 @@ GameObject:
   - component: {fileID: 6209964890131279335}
   - component: {fileID: 7583616474932961498}
   m_Layer: 8
-  m_Name: Wheel Abstract Rear
+  m_Name: Wheel Abstract Rear Collider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -516,12 +530,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7470415172178497925}
   serializedVersion: 2
-  m_LocalRotation: {x: -3.5527133e-15, y: 1, z: -0.00000008146035, w: 0}
-  m_LocalPosition: {x: 0.1, y: 0.1, z: 0}
+  m_LocalRotation: {x: -2.6645353e-15, y: 1, z: -0.000000103316054, w: -1.4999839e-22}
+  m_LocalPosition: {x: 0.28784192, y: 0.09999977, z: -1.145752}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4052288990614331785}
+  m_Father: {fileID: 46579904931236284}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!146 &7583616474932961498
 WheelCollider:
@@ -716,19 +730,85 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 7472323566337090412, guid: 469ef0be245724a4794ff5ce8e73398d, type: 3}
+      insertIndex: 0
+      addedObject: {fileID: 6209964890131279335}
+    - targetCorrespondingSourceObject: {fileID: 7472323566337090412, guid: 469ef0be245724a4794ff5ce8e73398d, type: 3}
+      insertIndex: 1
+      addedObject: {fileID: 4040495887990192717}
+    - targetCorrespondingSourceObject: {fileID: 7472323566337090412, guid: 469ef0be245724a4794ff5ce8e73398d, type: 3}
+      insertIndex: 7
+      addedObject: {fileID: 819335164296727914}
+    - targetCorrespondingSourceObject: {fileID: 8739932450408612805, guid: 469ef0be245724a4794ff5ce8e73398d, type: 3}
+      insertIndex: 1
+      addedObject: {fileID: 8657942988444562732}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 469ef0be245724a4794ff5ce8e73398d, type: 3}
+--- !u!4 &46579904931236284 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7472323566337090412, guid: 469ef0be245724a4794ff5ce8e73398d, type: 3}
+  m_PrefabInstance: {fileID: 7428259448869907152}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1405909736654501000 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8400534816333340248, guid: 469ef0be245724a4794ff5ce8e73398d, type: 3}
   m_PrefabInstance: {fileID: 7428259448869907152}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &2187624469774182677 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8739932450408612805, guid: 469ef0be245724a4794ff5ce8e73398d, type: 3}
+  m_PrefabInstance: {fileID: 7428259448869907152}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2358161163258260586 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5165529308910126778, guid: 469ef0be245724a4794ff5ce8e73398d, type: 3}
+  m_PrefabInstance: {fileID: 7428259448869907152}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78ca14dcf85ce66428d684fd53484216, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tractor.PlowBrush
+--- !u!114 &3216770987615356538 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5454491055435869354, guid: 469ef0be245724a4794ff5ce8e73398d, type: 3}
+  m_PrefabInstance: {fileID: 7428259448869907152}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78ca14dcf85ce66428d684fd53484216, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tractor.PlowBrush
+--- !u!114 &3843043157812190522 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5927654070921754602, guid: 469ef0be245724a4794ff5ce8e73398d, type: 3}
+  m_PrefabInstance: {fileID: 7428259448869907152}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78ca14dcf85ce66428d684fd53484216, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tractor.PlowBrush
 --- !u!4 &4877273393133891951 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2646415446678559679, guid: 469ef0be245724a4794ff5ce8e73398d, type: 3}
   m_PrefabInstance: {fileID: 7428259448869907152}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7553073742485916579 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1137038035639099763, guid: 469ef0be245724a4794ff5ce8e73398d, type: 3}
+  m_PrefabInstance: {fileID: 7428259448869907152}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78ca14dcf85ce66428d684fd53484216, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tractor.PlowBrush
 --- !u!4 &7609140055877671559 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1049165043651620951, guid: 469ef0be245724a4794ff5ce8e73398d, type: 3}

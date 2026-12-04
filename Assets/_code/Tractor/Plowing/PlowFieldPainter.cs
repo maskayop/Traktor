@@ -27,16 +27,32 @@ namespace Tractor
         [Tooltip("Цвет, которым красим маску")]
         public Color32 paintColor = new Color32(0, 0, 0, 255); // чёрный
 
+        [Header("Размытие кисти")]
+        [Range(0f, 1f)]
+        public float feather = 0.5f;
+
         Texture2D mask;
         Color32[] pixels;
         bool dirty = false;
         float updateTimer = 0f;
+        bool initialized = false;
 
         Vector3 worldMin;
         Vector3 worldMax;
 
         void Start()
         {
+            EnsureInitialized();
+        }
+
+        /// <summary>
+        /// Создаёт текстуру и вычисляет границы поля, если это ещё не сделано.
+        /// Безопасно вызывать многократно.
+        /// </summary>
+        public void EnsureInitialized()
+        {
+            if (initialized) return;
+
             MeshRenderer mr = GetComponent<MeshRenderer>();
             MeshFilter mf = GetComponent<MeshFilter>();
 
@@ -71,7 +87,7 @@ namespace Tractor
             mask = new Texture2D(textureSize, textureSize, TextureFormat.RGBA32, false);
             mask.wrapMode = TextureWrapMode.Clamp;
             pixels = new Color32[textureSize * textureSize];
-            for (int i = 0; i < pixels.Length; i++) pixels[i] = new Color32(255, 255, 255, 255); // белая
+            for (int i = 0; i < pixels.Length; i++) pixels[i] = new Color32(255, 255, 255, 255);
             mask.SetPixels32(pixels);
             mask.Apply();
 
@@ -87,6 +103,8 @@ namespace Tractor
                     Debug.LogError($"PlowFieldPainter: в материале нет свойства '{shaderTextureProperty}'!");
                 }
             }
+
+            initialized = true;
         }
 
         void Update()
@@ -104,12 +122,26 @@ namespace Tractor
             }
         }
 
-        [Header("Размытие кисти")]
-        [Range(0f, 1f)]
-        public float feather = 0.5f; // 0 = резкая граница, 1 = максимальное размытие
+        /// <summary>
+        /// Сбросить маску в исходное состояние (вся белая — не вспахано).
+        /// </summary>
+        public void ResetMask()
+        {
+            EnsureInitialized();
+            if (mask == null) return;
+
+            for (int i = 0; i < pixels.Length; i++)
+                pixels[i] = new Color32(255, 255, 255, 255);
+            mask.SetPixels32(pixels);
+            mask.Apply();
+            dirty = false;
+        }
 
         public void PaintAt(Vector3 worldPos, float radius)
         {
+            EnsureInitialized();
+            if (mask == null) return;
+
             float u = (worldPos.x - worldMin.x) / (worldMax.x - worldMin.x);
             float v = (worldPos.z - worldMin.z) / (worldMax.z - worldMin.z);
 
@@ -130,7 +162,6 @@ namespace Tractor
             int radiusX = Mathf.CeilToInt(radius * pixelPerMeterX);
             int radiusY = Mathf.CeilToInt(radius * pixelPerMeterZ);
 
-            // Внутренний радиус, где краска полностью непрозрачна
             float innerRadius = 1f - feather;
 
             bool changed = false;
@@ -143,7 +174,7 @@ namespace Tractor
                     float ny = (float)dy / Mathf.Max(1, radiusY);
                     float dist = Mathf.Sqrt(nx * nx + ny * ny);
 
-                    if (dist > 1f) continue; // вне круга
+                    if (dist > 1f) continue;
 
                     int x = centerX + dx;
                     int y = centerY + dy;
@@ -151,20 +182,16 @@ namespace Tractor
 
                     int index = y * mask.width + x;
 
-                    // Вычисляем интенсивность краски (0…1)
                     float intensity;
                     if (dist <= innerRadius || feather <= 0f)
-                        intensity = 1f; // полностью красим
+                        intensity = 1f;
                     else
-                        intensity = 1f - (dist - innerRadius) / feather; // плавное затухание
+                        intensity = 1f - (dist - innerRadius) / feather;
 
-                    // Итоговый цвет: интерполяция между белым (255) и краской (0)
-                    // Если paintColor.r = 0 (чёрный), то result = 255 * (1 - intensity)
                     byte targetR = (byte)Mathf.Lerp(255, paintColor.r, intensity);
                     byte targetG = (byte)Mathf.Lerp(255, paintColor.g, intensity);
                     byte targetB = (byte)Mathf.Lerp(255, paintColor.b, intensity);
 
-                    // Берём минимум (самый тёмный), чтобы не осветлять уже покрашенное
                     byte finalR = (byte)Mathf.Min(pixels[index].r, targetR);
                     byte finalG = (byte)Mathf.Min(pixels[index].g, targetG);
                     byte finalB = (byte)Mathf.Min(pixels[index].b, targetB);

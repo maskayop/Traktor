@@ -12,6 +12,9 @@ namespace Tractor
         [SerializeField] GameObject trailerObject;
         [SerializeField] Transform trailerSpawnPoint;
 
+        [Header("Поле")]
+        [SerializeField] PlowFieldPainter fieldObject;
+
         [Header("Дополнительные условия")]
         public List<ExerciseStep> additionalConditions = new List<ExerciseStep>();
 
@@ -30,6 +33,7 @@ namespace Tractor
                     gameObjectsToEnable[i].SetActive(state);
 
             EnableTrailer(state);
+            EnableField(state);
             EnableDestinationMarker(state);
         }
 
@@ -78,9 +82,7 @@ namespace Tractor
             if (trailerObject == null) return;
 
             if (state)
-            {
                 ResetTrailer();
-            }
             else
             {
                 // Перед выключением — отцепить, иначе трактор может улететь
@@ -90,6 +92,23 @@ namespace Tractor
             }
 
             trailerObject.SetActive(state);
+        }
+
+        public void EnableField(bool state)
+        {
+            if (fieldObject == null) return;
+
+            fieldObject.gameObject.SetActive(state);
+
+            if (state)
+            {
+                fieldObject.ResetMask(); // очищаем поле при включении
+                ExercisesController.Instance?.SetActiveField(fieldObject);
+            }
+            else
+            {
+                ExercisesController.Instance?.SetActiveField(null);
+            }
         }
     }
 }
