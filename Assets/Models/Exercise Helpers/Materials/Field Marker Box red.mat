@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Field Marker Box
+  m_Name: Field Marker Box red
   m_Shader: {fileID: -6465566751694194690, guid: ee6bcd82cb4c2f741a2aa0f85b7ff480, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -98,9 +98,9 @@ Material:
     - _DstBlendAlpha: 10
     - _EnvironmentReflections: 1
     - _Fade_Contrast: 2
-    - _Fade_Distance: 0.03
+    - _Fade_Distance: 0.05
     - _Fade_Power: 5
-    - _Fresnel_Power: 6
+    - _Fresnel_Power: 8
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossinessSource: 0
@@ -124,7 +124,7 @@ Material:
     - _XRMotionVectorsPass: 1
     - _ZWrite: 0
     m_Colors:
-    - _BaseColor: {r: 0, g: 0.8333332, b: 1, a: 0.101960786}
+    - _BaseColor: {r: 1, g: 0, b: 0.3333335, a: 0.101960786}
     - _Color: {r: 0, g: 1, b: 0.6666667, a: 0.101960786}
     - _EmissionColor: {r: 0, g: 1, b: 0.6666667, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
