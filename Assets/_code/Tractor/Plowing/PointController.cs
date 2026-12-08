@@ -26,6 +26,8 @@ namespace Tractor
 
         bool canUpdate = false;
 
+        public event System.Action<int> OnVisitedCountChanged;
+
         void Start()
         {
             for (int i = 0; i < pointMarkers.Count; i++)
@@ -47,6 +49,7 @@ namespace Tractor
                 {
                     visited[i] = true;
                     visitedCount++;
+                    OnVisitedCountChanged?.Invoke(visitedCount); // ← событие
 
                     pointMarkers[i].SetActive(false);
 
@@ -84,6 +87,21 @@ namespace Tractor
             visited = new List<bool>(pointMarkers.Count);
             for (int i = 0; i < pointMarkers.Count; i++)
                 visited.Add(false);
+
+            OnVisitedCountChanged?.Invoke(visitedCount);
+        }
+
+        public void ClearMarkers()
+        {
+            for (int i = 0; i < pointMarkers.Count; i++)
+                if (pointMarkers[i] != null)
+                    Destroy(pointMarkers[i]);
+            pointMarkers.Clear();
+        }
+
+        public void AddMarker(GameObject marker)
+        {
+            pointMarkers.Add(marker);
         }
     }
 }
