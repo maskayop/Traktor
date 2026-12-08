@@ -1,0 +1,89 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Tractor
+{
+    public class PointController : MonoBehaviour
+    {
+        [Header("Точки-маркеры (объекты в сцене)")]
+        public List<GameObject> pointMarkers = new List<GameObject>();
+
+        [Header("Радиус срабатывания")]
+        public float triggerRadius = 5f;
+
+        [Header("Префаб вешки")]
+        public GameObject stakePrefab;
+
+        Transform tractor;
+
+        int visitedCount = 0;
+        List<bool> visited;
+        List<GameObject> spawnedStakes = new List<GameObject>();
+
+        public int VisitedCount => visitedCount;
+        public int TotalPoints => pointMarkers.Count;
+        public bool IsComplete => visitedCount >= pointMarkers.Count;
+
+        bool canUpdate = false;
+
+        void Start()
+        {
+            for (int i = 0; i < pointMarkers.Count; i++)
+                if (pointMarkers[i] != null)
+                    pointMarkers[i].SetActive(false);
+        }
+
+        void Update()
+        {
+            if (!canUpdate) return;
+            if (tractor == null || visited == null || IsComplete) return;
+
+            for (int i = 0; i < pointMarkers.Count; i++)
+            {
+                if (visited[i] || pointMarkers[i] == null) continue;
+
+                float dist = Vector3.Distance(tractor.position, pointMarkers[i].transform.position);
+                if (dist <= triggerRadius)
+                {
+                    visited[i] = true;
+                    visitedCount++;
+
+                    pointMarkers[i].SetActive(false);
+
+                    if (stakePrefab != null)
+                    {
+                        GameObject stake = Instantiate(stakePrefab, pointMarkers[i].transform.position, Quaternion.identity);
+                        spawnedStakes.Add(stake);
+                    }
+                }
+            }
+        }
+
+        public void Init(Transform tractorTransform)
+        {
+            tractor = tractorTransform;
+        }
+
+        public void SetCanUpdate(bool state)
+        {
+            canUpdate = state;
+        }
+
+        public void ResetPoints(bool showMarkers = true)
+        {
+            for (int i = 0; i < spawnedStakes.Count; i++)
+                if (spawnedStakes[i] != null)
+                    Destroy(spawnedStakes[i]);
+            spawnedStakes.Clear();
+
+            for (int i = 0; i < pointMarkers.Count; i++)
+                if (pointMarkers[i] != null)
+                    pointMarkers[i].SetActive(showMarkers);
+
+            visitedCount = 0;
+            visited = new List<bool>(pointMarkers.Count);
+            for (int i = 0; i < pointMarkers.Count; i++)
+                visited.Add(false);
+        }
+    }
+}

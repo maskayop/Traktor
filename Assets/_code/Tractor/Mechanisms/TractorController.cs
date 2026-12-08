@@ -34,6 +34,9 @@ namespace Tractor
         Transform destinationTransform;
         public Transform DestinationTransform { get { return destinationTransform; } set { destinationTransform = value; } }
 
+        PointController pointController;
+        public PointController PointController { get { return pointController; } set { pointController = value; } }
+
         GameController gameController;
 
         public bool HasVariable(string conditionName)
@@ -46,6 +49,7 @@ namespace Tractor
                 case "isHandbrake":
                 case "handbrake":
                 case "destinationDistance":
+                case "pointsVisited":
                     return true;
                 default:
                     return false;
@@ -67,6 +71,8 @@ namespace Tractor
                     return isHandbrake ? 1f : 0f;
                 case "destinationDistance":
                     return destinationTransform == null ? 0f : Vector3.Distance(transform.position, destinationTransform.position);
+                case "pointsVisited":
+                    return pointController != null ? pointController.VisitedCount : 0f;
                 default:
                     Debug.LogWarning($"Неизвестное условие: {conditionName}");
                     return 0f;

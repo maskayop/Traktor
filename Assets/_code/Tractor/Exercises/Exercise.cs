@@ -58,6 +58,10 @@ namespace Tractor
                 s.result = StepResult.No;
                 s.SetCurrentStepTime(0);
                 s.ResetAllAdditionalConditions();
+
+                var additional = s.GetAdditionalObjects();
+                if (additional != null)
+                    additional.ResetPointController(false);
             }
 
             currentStepId = 0;
@@ -118,6 +122,10 @@ namespace Tractor
 
             steps[currentStepId].EnableDestinationMarker(true);
             steps[currentStepId].EnableAdditionalGameObjects(true);
+
+            var additional = steps[currentStepId].GetAdditionalObjects();
+            if (additional != null)
+                additional.ResetPointController(true);
         }
 
         public ExerciseStep GetCurrentExerciseStep()

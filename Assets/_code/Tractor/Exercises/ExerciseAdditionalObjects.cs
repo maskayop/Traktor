@@ -13,10 +13,21 @@ namespace Tractor
         [SerializeField] Transform trailerSpawnPoint;
 
         [Header("Поле")]
-        [SerializeField] PlowFieldPainter fieldObject;
+        [SerializeField] GameObject fieldObject;
+
+        [Header("Контроллер точек")]
+        [SerializeField] PointController pointController;
 
         [Header("Дополнительные условия")]
         public List<ExerciseStep> additionalConditions = new List<ExerciseStep>();
+
+        PlowFieldPainter fieldPainter;
+
+        void Awake()
+        {
+            if (fieldObject != null)
+                fieldPainter = fieldObject.GetComponent<PlowFieldPainter>();
+        }
 
         public void EnableDestinationMarker(bool state)
         {
@@ -39,6 +50,12 @@ namespace Tractor
 
         public void InitAdditionalConditions(TractorController tractorController)
         {
+            if (pointController != null)
+            {
+                pointController.Init(tractorController.transform);
+                tractorController.PointController = pointController;
+            }
+
             for (int i = 0; i < additionalConditions.Count; i++)
                 additionalConditions[i].Init(tractorController);
         }
@@ -64,12 +81,10 @@ namespace Tractor
         {
             if (trailerObject == null) return;
 
-            // Отцепить, если прицеплен
             var rccpTrailer = trailerObject.GetComponent<RCCP_TrailerController>();
             if (rccpTrailer != null)
                 rccpTrailer.DetachTrailer();
 
-            // Телепортировать на спаун-поинт
             if (trailerSpawnPoint != null)
             {
                 trailerObject.transform.position = trailerSpawnPoint.position;
@@ -85,7 +100,6 @@ namespace Tractor
                 ResetTrailer();
             else
             {
-                // Перед выключением — отцепить, иначе трактор может улететь
                 var rccpTrailer = trailerObject.GetComponent<RCCP_TrailerController>();
                 if (rccpTrailer != null)
                     rccpTrailer.DetachTrailer();
@@ -98,16 +112,28 @@ namespace Tractor
         {
             if (fieldObject == null) return;
 
-            fieldObject.gameObject.SetActive(state);
+            fieldObject.SetActive(state);
 
             if (state)
             {
-                fieldObject.ResetMask(); // очищаем поле при включении
-                ExercisesController.Instance?.SetActiveField(fieldObject);
+                if (fieldPainter != null)
+                {
+                    fieldPainter.ResetMask();
+                    ExercisesController.Instance?.SetActiveField(fieldPainter);
+                }
             }
             else
             {
                 ExercisesController.Instance?.SetActiveField(null);
+            }
+        }
+
+        public void ResetPointController(bool showMarkers = true)
+        {
+            if (pointController != null)
+            {
+                pointController.ResetPoints(showMarkers);
+                pointController.SetCanUpdate(showMarkers);
             }
         }
     }

@@ -179,6 +179,10 @@ namespace Tractor
 
                     step.EnableDestinationMarker(false);
                     step.EnableAdditionalGameObjects(false);
+
+                    var additional = step.GetAdditionalObjects();
+                    if (additional != null)
+                        additional.ResetPointController(false);
                 }
             }
         }
