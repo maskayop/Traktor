@@ -51,7 +51,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Tractor.ExerciseStep
   tractorBehavior: 0
   variableName: pointsVisited
-  conditionValue: 100
+  conditionValue: 500
   comparison: 5
   result: 0
   stepDescription: "\u0412\u0441\u043F\u0430\u0448\u0438\u0442\u0435 \u043F\u043E\u043B\u0435,
@@ -88,9 +88,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f78a7df56f16df4ba279f7f5644b066, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tractor.PointController
+  collectionMode: 1
   pointMarkers: []
   triggerRadius: 3
-  stakePrefab: {fileID: 7911049867524520960, guid: 95968ea7ecb183844a6498f6ee745f12, type: 3}
+  stakePrefab: {fileID: 0}
 --- !u!114 &-4397579901518063868
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -105,7 +106,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Tractor.SplinePointGenerator
   spline: {fileID: 0}
   markerPrefab: {fileID: 7911049867524520960, guid: c11adc512487be44692070ac8ed5f9e8, type: 3}
-  markerCount: 100
+  markerCount: 500
   spacing: 0
   pointController: {fileID: 2205483300175297067}
 --- !u!114 &-185570046818410878
@@ -121,5 +122,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tractor.SplineMarkerGradient
   pointController: {fileID: 2205483300175297067}
-  visibleRange: 5
+  visibleRange: 20
   minScale: 0

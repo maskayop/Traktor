@@ -5,6 +5,10 @@ namespace Tractor
 {
     public class PointController : MonoBehaviour
     {
+        public enum CollectionMode { AnyOrder, Sequential }
+        [Header("Режим сбора точек")]
+        public CollectionMode collectionMode = CollectionMode.AnyOrder;
+
         [Header("Точки-маркеры (объекты в сцене)")]
         public List<GameObject> pointMarkers = new List<GameObject>();
 
@@ -40,25 +44,51 @@ namespace Tractor
             if (!canUpdate) return;
             if (tractor == null || visited == null || IsComplete) return;
 
+            if (collectionMode == CollectionMode.Sequential)
+                CheckSequential();
+            else
+                CheckAnyOrder();
+        }
+
+        void CheckSequential()
+        {
+            int i = visitedCount;
+            if (i >= pointMarkers.Count) return;
+            if (pointMarkers[i] == null) return;
+
+            if (IsTractorNear(pointMarkers[i]))
+                MarkVisited(i);
+        }
+
+        void CheckAnyOrder()
+        {
             for (int i = 0; i < pointMarkers.Count; i++)
             {
                 if (visited[i] || pointMarkers[i] == null) continue;
 
-                float dist = Vector3.Distance(tractor.position, pointMarkers[i].transform.position);
-                if (dist <= triggerRadius)
-                {
-                    visited[i] = true;
-                    visitedCount++;
-                    OnVisitedCountChanged?.Invoke(visitedCount); // ← событие
+                if (IsTractorNear(pointMarkers[i]))
+                    MarkVisited(i);
+            }
+        }
 
-                    pointMarkers[i].SetActive(false);
+        bool IsTractorNear(GameObject marker)
+        {
+            float dist = Vector3.Distance(tractor.position, marker.transform.position);
+            return dist <= triggerRadius;
+        }
 
-                    if (stakePrefab != null)
-                    {
-                        GameObject stake = Instantiate(stakePrefab, pointMarkers[i].transform.position, Quaternion.identity);
-                        spawnedStakes.Add(stake);
-                    }
-                }
+        void MarkVisited(int index)
+        {
+            visited[index] = true;
+            visitedCount++;
+            OnVisitedCountChanged?.Invoke(visitedCount);
+
+            pointMarkers[index].SetActive(false);
+
+            if (stakePrefab != null)
+            {
+                GameObject stake = Instantiate(stakePrefab, pointMarkers[index].transform.position, Quaternion.identity);
+                spawnedStakes.Add(stake);
             }
         }
 
