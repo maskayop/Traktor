@@ -109,6 +109,19 @@ namespace Tractor
         [SerializeField] string detachTrailerInputName;
         CustomInput detachTrailer_Input;
 
+        [Header("Камеры")]
+        [SerializeField] string setCamera1InputName;
+        CustomInput setCamera1_Input;
+
+        [SerializeField] string setCamera2InputName;
+        CustomInput setCamera2_Input;
+
+        [SerializeField] string setCamera3InputName;
+        CustomInput setCamera3_Input;
+
+        [SerializeField] string setCamera4InputName;
+        CustomInput setCamera4_Input;
+
         // ---
 
         RCCP_CarController vehicle;
@@ -125,6 +138,7 @@ namespace Tractor
         TractorLights tractorLights;
         TractorAudio tractorAudio;
         TractorTrailer tractorTrailer;
+        TractorCameraController tractorCameraController;
 
         GameController gameController;
 
@@ -191,12 +205,18 @@ namespace Tractor
             hornSignal_Input = inputController?.GetInputByName(hornSignalInputName);
 
             detachTrailer_Input = inputController?.GetInputByName(detachTrailerInputName);
+
+            setCamera1_Input = inputController?.GetInputByName(setCamera1InputName);
+            setCamera2_Input = inputController?.GetInputByName(setCamera2InputName);
+            setCamera3_Input = inputController?.GetInputByName(setCamera3InputName);
+            setCamera4_Input = inputController?.GetInputByName(setCamera4InputName);
         }
 
         public void Init(TractorController INtractorMain, TractorGearbox INtractorGearbox, TractorEngine INtractorEngine,
-            TractorLights INtractorLights, TractorAudio INtractorAudio, TractorTrailer INtractorTrailer)
+            TractorLights INtractorLights, TractorAudio INtractorAudio, TractorTrailer INtractorTrailer, TractorCameraController INtractorCameraController)
         {
-            if (INtractorMain == null || INtractorGearbox == null || INtractorEngine == null || INtractorLights == null || INtractorAudio == null)
+            if (INtractorMain == null || INtractorGearbox == null || INtractorEngine == null || INtractorLights == null ||
+                INtractorAudio == null || INtractorCameraController == null)
                 return;
 
             tractorMain = INtractorMain;
@@ -205,6 +225,7 @@ namespace Tractor
             tractorLights = INtractorLights;
             tractorAudio = INtractorAudio;
             tractorTrailer = INtractorTrailer;
+            tractorCameraController = INtractorCameraController;
 
             FindVehicle();
             UseOverrides();
@@ -237,6 +258,12 @@ namespace Tractor
         {
             vehicle = FindAnyObjectByType<RCCP_CarController>();
             vehicleInput = vehicle.Inputs;
+        }
+
+        public void UseOverrides()
+        {
+            RCCP.SetExternalControl(vehicle, overrideInputs);
+            vehicleInput.overridePlayerInputs = overrideInputs;
         }
 
         void SetInputs()
@@ -274,6 +301,9 @@ namespace Tractor
 
             //Прицеп
             SetTrailer();
+
+            //Камеры
+            SetCamera();
         }
 
         void SetSteer()
@@ -579,10 +609,23 @@ namespace Tractor
                     tractorTrailer.DetachTrailer();
         }
 
-        public void UseOverrides()
+        void SetCamera()
         {
-            RCCP.SetExternalControl(vehicle, overrideInputs);
-            vehicleInput.overridePlayerInputs = overrideInputs;
+            if (setCamera1_Input != null)
+                if (setCamera1_Input.inputValue != 0)
+                    tractorCameraController?.SetGameCameraContainer(0);
+
+            if (setCamera2_Input != null)
+                if (setCamera2_Input.inputValue != 0)
+                    tractorCameraController?.SetGameCameraContainer(1);
+
+            if (setCamera3_Input != null)
+                if (setCamera3_Input.inputValue != 0)
+                    tractorCameraController?.SetGameCameraContainer(2);
+
+            if (setCamera4_Input != null)
+                if (setCamera4_Input.inputValue != 0)
+                    tractorCameraController?.SetGameCameraContainer(3);
         }
     }
 }

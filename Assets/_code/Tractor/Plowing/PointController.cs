@@ -54,6 +54,7 @@ namespace Tractor
         {
             int i = visitedCount;
             if (i >= pointMarkers.Count) return;
+            if (i >= visited.Count) return;
             if (pointMarkers[i] == null) return;
 
             if (IsTractorNear(pointMarkers[i]))
@@ -79,6 +80,9 @@ namespace Tractor
 
         void MarkVisited(int index)
         {
+            if (index < 0 || index >= visited.Count) return;
+            if (index >= pointMarkers.Count) return;
+
             visited[index] = true;
             visitedCount++;
             OnVisitedCountChanged?.Invoke(visitedCount);

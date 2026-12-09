@@ -13,8 +13,8 @@ namespace Tractor
         public TractorLights tractorLights;
         public TractorAudio tractorAudio;
         public RoadDetector roadDetector;
-        public TractorCameraController tractorCameraController;
         public TractorTrailer tractorTrailer;
+        public TractorCameraController tractorCameraController;
 
         [Header("Инфо")]
         public float speed;
@@ -81,7 +81,7 @@ namespace Tractor
 
         void Start()
         {
-            tractorInput.Init(this, tractorGearbox, tractorEngine, tractorLights, tractorAudio, tractorTrailer);
+            tractorInput.Init(this, tractorGearbox, tractorEngine, tractorLights, tractorAudio, tractorTrailer, tractorCameraController);
             tractorGearbox.Init(tractorInput);
             tractorEngine.Init(tractorInput, tractorGearbox);
             tractorLights.Init(tractorInput, tractorEngine);

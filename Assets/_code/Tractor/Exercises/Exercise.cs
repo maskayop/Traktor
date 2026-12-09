@@ -6,6 +6,10 @@ namespace Tractor
 {
     public class Exercise : MonoBehaviour
     {
+        // ============================================================
+        // ПОЛЯ И СВОЙСТВА
+        // ============================================================
+
         public int id;
 
         [Header("Трансформы")]
@@ -27,11 +31,19 @@ namespace Tractor
         TractorController tractorController;
         ExerciseAdditionalObjects exerciseAdditionalObjects;
 
+        // ============================================================
+        // UNITY-МЕТОДЫ
+        // ============================================================
+
         void Start()
         {
             exerciseAdditionalObjects = GetComponent<ExerciseAdditionalObjects>();
             EnableAdditionalGameObjects(false);
         }
+
+        // ============================================================
+        // ПУБЛИЧНЫЕ МЕТОДЫ УПРАВЛЕНИЯ ЗАДАНИЕМ
+        // ============================================================
 
         public void Init(ExercisesController INexercisesController)
         {
@@ -53,16 +65,8 @@ namespace Tractor
             if (tractorController == null)
                 return;
 
-            foreach (ExerciseStep s in steps)
-            {
-                s.result = StepResult.No;
-                s.SetCurrentStepTime(0);
-                s.ResetAllAdditionalConditions();
-
-                var additional = s.GetAdditionalObjects();
-                if (additional != null)
-                    additional.ResetPointController(false);
-            }
+            ResetAllSteps();
+            ResetAllPointControllers(false);
 
             currentStepId = 0;
             currentStep = steps[currentStepId];
@@ -94,10 +98,13 @@ namespace Tractor
             exercisesController.CompleteExercise();
         }
 
+        // ============================================================
+        // ИНИЦИАЛИЗАЦИЯ ШАГОВ
+        // ============================================================
+
         void InitSteps()
         {
-            foreach (var step in steps)
-                step.Init(tractorController);
+            InitAllSteps();
 
             if (!tractorController)
                 return;
@@ -105,6 +112,20 @@ namespace Tractor
             if (currentStepId == -1)
                 return;
 
+            UpdateDestinationTransform();
+            ResetAllPointControllers(false);
+            EnableCurrentStepMarkers();
+            EnableCurrentStepObjects();
+        }
+
+        void InitAllSteps()
+        {
+            foreach (var step in steps)
+                step.Init(tractorController);
+        }
+
+        void UpdateDestinationTransform()
+        {
             if (steps[currentStepId].tractorBehavior == TractorController.TractorBehavior.Main)
             {
                 Transform destinationTransform = null;
@@ -112,21 +133,60 @@ namespace Tractor
                 if (steps[currentStepId].GetAdditionalObjects())
                     destinationTransform = steps[currentStepId].GetAdditionalObjects().GetDestinationMarkerTransform();
 
-                if (destinationTransform)
-                    tractorController.DestinationTransform = destinationTransform;
-                else
-                    tractorController.DestinationTransform = null;
+                tractorController.DestinationTransform = destinationTransform;
             }
             else
+            {
                 tractorController.DestinationTransform = null;
+            }
+        }
 
+        void EnableCurrentStepMarkers()
+        {
+            var currentAdditional = steps[currentStepId].GetAdditionalObjects();
+            if (currentAdditional != null)
+            {
+                var generator = currentAdditional.GetComponent<SplinePointGenerator>();
+                if (generator != null)
+                    generator.GenerateMarkers();
+
+                currentAdditional.ResetPointController(true);
+            }
+        }
+
+        void EnableCurrentStepObjects()
+        {
             steps[currentStepId].EnableDestinationMarker(true);
             steps[currentStepId].EnableAdditionalGameObjects(true);
-
-            var additional = steps[currentStepId].GetAdditionalObjects();
-            if (additional != null)
-                additional.ResetPointController(true);
         }
+
+        // ============================================================
+        // СБРОС СОСТОЯНИЯ
+        // ============================================================
+
+        void ResetAllSteps()
+        {
+            foreach (ExerciseStep s in steps)
+            {
+                s.result = StepResult.No;
+                s.SetCurrentStepTime(0);
+                s.ResetAllAdditionalConditions();
+            }
+        }
+
+        void ResetAllPointControllers(bool showMarkers)
+        {
+            for (int i = 0; i < steps.Count; i++)
+            {
+                var additional = steps[i].GetAdditionalObjects();
+                if (additional != null)
+                    additional.ResetPointController(showMarkers);
+            }
+        }
+
+        // ============================================================
+        // ГЕТТЕРЫ И СЛУЖЕБНЫЕ МЕТОДЫ
+        // ============================================================
 
         public ExerciseStep GetCurrentExerciseStep()
         {

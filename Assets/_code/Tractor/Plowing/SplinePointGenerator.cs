@@ -18,8 +18,11 @@ namespace Tractor
         [Header("Контроллер точек")]
         public PointController pointController;
 
+        bool generated = false;
+
         public void GenerateMarkers()
         {
+            if (generated) return;
             if (spline == null || markerPrefab == null || pointController == null)
                 return;
 
@@ -42,6 +45,13 @@ namespace Tractor
                 GameObject marker = Instantiate(markerPrefab, pos, Quaternion.identity);
                 pointController.AddMarker(marker);
             }
+
+            generated = true;
+        }
+
+        public void ResetGenerator()
+        {
+            generated = false;
         }
     }
 }

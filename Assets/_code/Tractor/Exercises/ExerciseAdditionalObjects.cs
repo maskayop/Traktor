@@ -56,11 +56,6 @@ namespace Tractor
                 tractorController.PointController = pointController;
             }
 
-            // Генерируем маркеры вдоль сплайна (если есть)
-            var generator = GetComponent<SplinePointGenerator>();
-            if (generator != null)
-                generator.GenerateMarkers();
-
             for (int i = 0; i < additionalConditions.Count; i++)
                 additionalConditions[i].Init(tractorController);
         }
@@ -139,6 +134,13 @@ namespace Tractor
             {
                 pointController.ResetPoints(showMarkers);
                 pointController.SetCanUpdate(showMarkers);
+            }
+
+            if (!showMarkers)
+            {
+                var generator = GetComponent<SplinePointGenerator>();
+                if (generator != null)
+                    generator.ResetGenerator();
             }
         }
     }

@@ -464,6 +464,42 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "Set Camera 1",
+                    "type": "Button",
+                    "id": "9f06fbb2-d153-4a4f-ac4c-e330180f295a",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Set Camera 2",
+                    "type": "Button",
+                    "id": "707b6cb2-aea7-4218-a835-bf6fc8b3a46a",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Set Camera 3",
+                    "type": "Button",
+                    "id": "14c050e8-e94f-4cba-8f33-246f2ec72860",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Set Camera 4",
+                    "type": "Button",
+                    "id": "34fd2ad9-e08d-4c80-bbdc-7492454f1bb8",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -1256,6 +1292,50 @@
                     "processors": "",
                     "groups": "",
                     "action": "Detach Trailer",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "ec4976c0-8a81-4989-8040-8160394eccad",
+                    "path": "<Keyboard>/f1",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Set Camera 1",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "c477f193-131d-4a30-83d1-e983dbe25b3a",
+                    "path": "<Keyboard>/f2",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Set Camera 2",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "ee7f8b62-905c-41a5-b72d-8ebc40faa81c",
+                    "path": "<Keyboard>/f3",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Set Camera 3",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "978e69db-5d4c-46a5-a32b-6afee890b546",
+                    "path": "<Keyboard>/f4",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Set Camera 4",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

@@ -971,8 +971,8 @@ MonoBehaviour:
   tractorLights: {fileID: 3280773456689473532}
   tractorAudio: {fileID: 791837015719757519}
   roadDetector: {fileID: 3385472217592471738}
-  tractorCameraController: {fileID: 5563451126285392092}
   tractorTrailer: {fileID: 8509385394280752633}
+  tractorCameraController: {fileID: 5563451126285392092}
   speed: 0
   RPM: 0
   isHandbrake: 0
@@ -1027,6 +1027,10 @@ MonoBehaviour:
   highBeamLightInputName: High Beam Light
   hornSignalInputName: Horn Signal
   detachTrailerInputName: Detach Trailer
+  setCamera1InputName: Set Camera 1
+  setCamera2InputName: Set Camera 2
+  setCamera3InputName: Set Camera 3
+  setCamera4InputName: Set Camera 4
 --- !u!114 &5510360152096047968
 MonoBehaviour:
   m_ObjectHideFlags: 0
