@@ -41,7 +41,7 @@ WheelCollider:
   m_GameObject: {fileID: 1430998186237950274}
   serializedVersion: 2
   m_Center: {x: 0, y: 0.15, z: 0}
-  m_Radius: 0.305
+  m_Radius: 0.3
   m_SuspensionSpring:
     spring: 35000
     damper: 4500
@@ -128,7 +128,7 @@ Transform:
   m_GameObject: {fileID: 6047883054108014115}
   serializedVersion: 2
   m_LocalRotation: {x: -0.00000005960466, y: 0.00000008940697, z: -4.618586e-15, w: -1}
-  m_LocalPosition: {x: 0.68774414, y: 0.09999983, z: 0.72216797}
+  m_LocalPosition: {x: 0.68774414, y: 0.12, z: 0.72216797}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -209,7 +209,6 @@ Transform:
   - {fileID: 5007252519534761710}
   - {fileID: 1802169516270176648}
   - {fileID: 8193189458390586845}
-  - {fileID: 4052288990614331785}
   - {fileID: 4877273393133891951}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -221,7 +220,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6422114731120591985}
   serializedVersion: 5
-  m_Mass: 1000
+  m_Mass: 2000
   m_LinearDamping: 0
   m_AngularDamping: 0.25
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -250,7 +249,7 @@ ConfigurableJoint:
   serializedVersion: 4
   m_ConnectedBody: {fileID: 0}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_Anchor: {x: -0.00000023841858, y: 0.38, z: 2.340088}
+  m_Anchor: {x: -0.00009943716, y: 0.38, z: 2.340088}
   m_Axis: {x: 1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 0
   m_ConnectedAnchor: {x: 0, y: 0, z: 0}
@@ -280,8 +279,8 @@ ConfigurableJoint:
     bounciness: 0
     contactDistance: 0
   m_AngularYZLimitSpring:
-    spring: 100
-    damper: 20
+    spring: 10000
+    damper: 1000
   m_AngularYLimit:
     limit: 10
     bounciness: 0
@@ -403,37 +402,9 @@ MonoBehaviour:
   - {fileID: 7553073742485916579}
   - {fileID: 2358161163258260586}
   - {fileID: 3843043157812190522}
---- !u!1 &6835200255216895689
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 4052288990614331785}
-  m_Layer: 8
-  m_Name: Wheel Colliders
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &4052288990614331785
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6835200255216895689}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 448855783041765755}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  hitchCarriage: 0.5
+  widthSwingBeam: 0.5
+  wheelArm: 0.5
 --- !u!1 &6963129072721723652
 GameObject:
   m_ObjectHideFlags: 0
@@ -460,7 +431,7 @@ Transform:
   m_GameObject: {fileID: 6963129072721723652}
   serializedVersion: 2
   m_LocalRotation: {x: -2.6645353e-15, y: 1, z: -0.000000103316054, w: -1.4999839e-22}
-  m_LocalPosition: {x: -0.5671386, y: 0.070999786, z: -0.9106446}
+  m_LocalPosition: {x: -0.5671386, y: 0.072, z: -0.9106446}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -475,12 +446,12 @@ WheelCollider:
   m_GameObject: {fileID: 6963129072721723652}
   serializedVersion: 2
   m_Center: {x: 0, y: 0.15, z: 0}
-  m_Radius: 0.196
+  m_Radius: 0.2
   m_SuspensionSpring:
     spring: 35000
     damper: 4500
     targetPosition: 0.5
-  m_SuspensionDistance: 0.05
+  m_SuspensionDistance: 0.06
   m_ForceAppPointDistance: 0
   m_Mass: 50
   m_WheelDampingRate: 0.25
@@ -531,7 +502,7 @@ Transform:
   m_GameObject: {fileID: 7470415172178497925}
   serializedVersion: 2
   m_LocalRotation: {x: -2.6645353e-15, y: 1, z: -0.000000103316054, w: -1.4999839e-22}
-  m_LocalPosition: {x: 0.28784192, y: 0.09999977, z: -1.145752}
+  m_LocalPosition: {x: 0.28784192, y: 0.12, z: -1.145752}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -603,7 +574,7 @@ Transform:
   m_GameObject: {fileID: 7885477024855035025}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.00000023841855, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.38, z: 2.34}
+  m_LocalPosition: {x: 0, y: 0.38, z: 2.5731}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -670,7 +641,7 @@ Transform:
   m_GameObject: {fileID: 7920739234731791441}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.00000023841855, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.38, z: 2.34}
+  m_LocalPosition: {x: -0, y: 0.38, z: 2.5731}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -684,6 +655,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 448855783041765755}
     m_Modifications:
+    - target: {fileID: 2646415446678559679, guid: 469ef0be245724a4794ff5ce8e73398d, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2646415446678559679, guid: 469ef0be245724a4794ff5ce8e73398d, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2646415446678559679, guid: 469ef0be245724a4794ff5ce8e73398d, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.2
+      objectReference: {fileID: 0}
     - target: {fileID: 2646415446678559679, guid: 469ef0be245724a4794ff5ce8e73398d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -724,6 +707,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2646415446678559679, guid: 469ef0be245724a4794ff5ce8e73398d, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3862648089975421472, guid: 469ef0be245724a4794ff5ce8e73398d, type: 3}
       propertyPath: m_Name
       value: Plow
@@ -743,7 +730,16 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8739932450408612805, guid: 469ef0be245724a4794ff5ce8e73398d, type: 3}
       insertIndex: 1
       addedObject: {fileID: 8657942988444562732}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5596449908292081592, guid: 469ef0be245724a4794ff5ce8e73398d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6488541893297589232}
+    - targetCorrespondingSourceObject: {fileID: 4908085807679448129, guid: 469ef0be245724a4794ff5ce8e73398d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1823998550840660714}
+    - targetCorrespondingSourceObject: {fileID: 2351344884910511801, guid: 469ef0be245724a4794ff5ce8e73398d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1788526087117317665}
   m_SourcePrefab: {fileID: 100100000, guid: 469ef0be245724a4794ff5ce8e73398d, type: 3}
 --- !u!4 &46579904931236284 stripped
 Transform:
@@ -771,6 +767,60 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78ca14dcf85ce66428d684fd53484216, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tractor.PlowBrush
+--- !u!1 &2525248995472363153 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4908085807679448129, guid: 469ef0be245724a4794ff5ce8e73398d, type: 3}
+  m_PrefabInstance: {fileID: 7428259448869907152}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1823998550840660714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2525248995472363153}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68bcc4c20d8c7fb4f9c13d3a4e7cafca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tractor.InputSystemLerpAnimator
+  source: 1
+  inputName: 
+  checkableBehaviour: {fileID: 2404632874464250908}
+  variableName: widthSwingBeam
+  minValue: 0
+  maxValue: 1
+  startPosition: {x: -0.187744, y: 0, z: -1.122314}
+  endPosition: {x: -0.187744, y: 0, z: -1.122314}
+  startRotation: {x: 0, y: -1.5, z: 0}
+  endRotation: {x: 0, y: 7, z: 0}
+--- !u!1 &3079599126846913896 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5596449908292081592, guid: 469ef0be245724a4794ff5ce8e73398d, type: 3}
+  m_PrefabInstance: {fileID: 7428259448869907152}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6488541893297589232
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3079599126846913896}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68bcc4c20d8c7fb4f9c13d3a4e7cafca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tractor.InputSystemLerpAnimator
+  source: 1
+  inputName: 
+  checkableBehaviour: {fileID: 2404632874464250908}
+  variableName: hitchCarriage
+  minValue: 0
+  maxValue: 1
+  startPosition: {x: 0.025, y: 0.3963281, z: 2.267822}
+  endPosition: {x: -0.085, y: 0.3963281, z: 2.267822}
+  startRotation: {x: 0, y: 0, z: 0}
+  endRotation: {x: 0, y: 0, z: 0}
 --- !u!114 &3216770987615356538 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5454491055435869354, guid: 469ef0be245724a4794ff5ce8e73398d, type: 3}
@@ -798,6 +848,33 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2646415446678559679, guid: 469ef0be245724a4794ff5ce8e73398d, type: 3}
   m_PrefabInstance: {fileID: 7428259448869907152}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &5167842277217909865 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2351344884910511801, guid: 469ef0be245724a4794ff5ce8e73398d, type: 3}
+  m_PrefabInstance: {fileID: 7428259448869907152}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1788526087117317665
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5167842277217909865}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68bcc4c20d8c7fb4f9c13d3a4e7cafca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tractor.InputSystemLerpAnimator
+  source: 1
+  inputName: 
+  checkableBehaviour: {fileID: 2404632874464250908}
+  variableName: wheelArm
+  minValue: 0
+  maxValue: 1
+  startPosition: {x: 0.01464841, y: -0.03445702, z: -0.1376953}
+  endPosition: {x: 0.01464841, y: -0.03445702, z: -0.1376953}
+  startRotation: {x: 2, y: -6.666, z: 0}
+  endRotation: {x: -20, y: -6.666, z: 0}
 --- !u!114 &7553073742485916579 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1137038035639099763, guid: 469ef0be245724a4794ff5ce8e73398d, type: 3}

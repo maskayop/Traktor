@@ -195,17 +195,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68bcc4c20d8c7fb4f9c13d3a4e7cafca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tractor.InputSystemLerpAnimator
+  source: 0
   inputName: Turn Left
+  checkableBehaviour: {fileID: 0}
+  variableName: 
+  minValue: 0
+  maxValue: 1
   startPosition: {x: 0, y: 0, z: 0}
   endPosition: {x: 0, y: 0, z: 0}
   startRotation: {x: 0, y: 0, z: 0}
   endRotation: {x: -15, y: 0, z: 0}
-  input:
-    inputName: 
-    normalize: 0
-    useDeadzone: 0
-    deadzone: 0.05
-    inputValue: 0
 --- !u!1 &833967582947079785
 GameObject:
   m_ObjectHideFlags: 0
@@ -1031,6 +1030,12 @@ MonoBehaviour:
   setCamera2InputName: Set Camera 2
   setCamera3InputName: Set Camera 3
   setCamera4InputName: Set Camera 4
+  hydroRightBackFInputName: Hydro Right Back - F
+  hydroRightBackBInputName: Hydro Right Back - B
+  hydroRightSideFInputName: Hydro Right Side - F
+  hydroRightSideBInputName: Hydro Right Side - B
+  hydroLeftFInputName: Hydro Left Back - F
+  hydroLeftBInputName: Hydro Left Back - B
 --- !u!114 &5510360152096047968
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1238,6 +1243,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tractor.TractorTrailer
   autoDetachAngle: 90
+  hydraulicSpeed: 1
+  hydroRightBack: 0
+  hydroRightSide: 0
+  hydroLeft: 0
 --- !u!1 &2014435452676515496
 GameObject:
   m_ObjectHideFlags: 0
@@ -1717,17 +1726,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68bcc4c20d8c7fb4f9c13d3a4e7cafca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tractor.InputSystemLerpAnimator
+  source: 0
   inputName: Turn Right
+  checkableBehaviour: {fileID: 0}
+  variableName: 
+  minValue: 0
+  maxValue: 1
   startPosition: {x: 0, y: 0, z: 0}
   endPosition: {x: 0, y: 0, z: 0}
   startRotation: {x: 0, y: 0, z: 0}
   endRotation: {x: 15, y: 0, z: 0}
-  input:
-    inputName: 
-    normalize: 0
-    useDeadzone: 0
-    deadzone: 0.05
-    inputValue: 0
 --- !u!1 &3541872694880031290
 GameObject:
   m_ObjectHideFlags: 0
@@ -3621,17 +3629,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68bcc4c20d8c7fb4f9c13d3a4e7cafca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tractor.InputSystemLerpAnimator
+  source: 0
   inputName: Starter On
+  checkableBehaviour: {fileID: 0}
+  variableName: 
+  minValue: 0
+  maxValue: 1
   startPosition: {x: 0, y: 0, z: 0}
   endPosition: {x: 0, y: 0, z: 0}
   startRotation: {x: 0, y: 0, z: 0}
   endRotation: {x: 0, y: 30, z: 0}
-  input:
-    inputName: 
-    normalize: 0
-    useDeadzone: 0
-    deadzone: 0.05
-    inputValue: 0
 --- !u!1 &7746099479931803341
 GameObject:
   m_ObjectHideFlags: 0
@@ -4297,17 +4304,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68bcc4c20d8c7fb4f9c13d3a4e7cafca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tractor.InputSystemLerpAnimator
+  source: 0
   inputName: Steering Wheel
+  checkableBehaviour: {fileID: 0}
+  variableName: 
+  minValue: 0
+  maxValue: 1
   startPosition: {x: 0, y: 0, z: 0}
   endPosition: {x: 0, y: 0, z: 0}
   startRotation: {x: 0, y: 0, z: 0}
   endRotation: {x: 0, y: 720, z: 0}
-  input:
-    inputName: 
-    normalize: 0
-    useDeadzone: 0
-    deadzone: 0.05
-    inputValue: 0
 --- !u!4 &6664453383273277665 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6159463111764826512, guid: 4b0d2db56a9faa24eabfcfe4009bc154, type: 3}
@@ -4395,17 +4401,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68bcc4c20d8c7fb4f9c13d3a4e7cafca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tractor.InputSystemLerpAnimator
+  source: 0
   inputName: Ignition
+  checkableBehaviour: {fileID: 0}
+  variableName: 
+  minValue: 0
+  maxValue: 1
   startPosition: {x: 0, y: 0, z: 0}
   endPosition: {x: 0, y: 0, z: 0}
   startRotation: {x: 0, y: 0, z: 0}
   endRotation: {x: 0, y: 30, z: 0}
-  input:
-    inputName: 
-    normalize: 0
-    useDeadzone: 0
-    deadzone: 0.05
-    inputValue: 0
 --- !u!1001 &1189201045840804419
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4492,17 +4497,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68bcc4c20d8c7fb4f9c13d3a4e7cafca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tractor.InputSystemLerpAnimator
+  source: 0
   inputName: Accelerator
+  checkableBehaviour: {fileID: 0}
+  variableName: 
+  minValue: 0
+  maxValue: 1
   startPosition: {x: 0, y: 0, z: 0}
   endPosition: {x: 0, y: 0, z: 0}
   startRotation: {x: 0, y: 0, z: 0}
   endRotation: {x: 0, y: 0, z: -30}
-  input:
-    inputName: 
-    normalize: 0
-    useDeadzone: 0
-    deadzone: 0.05
-    inputValue: 0
 --- !u!1001 &1300759339970905879
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5165,9 +5169,17 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: -9207634846773216108, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
+      objectReference: {fileID: 0}
     - target: {fileID: -8994100818235633695, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -8994100818235633695, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -5213,97 +5225,193 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: -8625783382974808842, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
+      objectReference: {fileID: 0}
     - target: {fileID: -8499241361533076576, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -8499241361533076576, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
       objectReference: {fileID: 0}
     - target: {fileID: -7943440732282385863, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: -7943440732282385863, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
+      objectReference: {fileID: 0}
     - target: {fileID: -7579595331181493189, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -7579595331181493189, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
       objectReference: {fileID: 0}
     - target: {fileID: -7535359027521023465, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: -7535359027521023465, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
+      objectReference: {fileID: 0}
     - target: {fileID: -7519841304607672426, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -7519841304607672426, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
       objectReference: {fileID: 0}
     - target: {fileID: -6979188468643421312, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: -6979188468643421312, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
+      objectReference: {fileID: 0}
     - target: {fileID: -6264840459757551306, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -6264840459757551306, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
       objectReference: {fileID: 0}
     - target: {fileID: -5676732714089509433, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: -5676732714089509433, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
+      objectReference: {fileID: 0}
     - target: {fileID: -4972053419908674733, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -4972053419908674733, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
       objectReference: {fileID: 0}
     - target: {fileID: -4801921148654030611, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: -4801921148654030611, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
+      objectReference: {fileID: 0}
     - target: {fileID: -4154495416938809838, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -4154495416938809838, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
       objectReference: {fileID: 0}
     - target: {fileID: -4110926494797552246, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: -4110926494797552246, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
+      objectReference: {fileID: 0}
     - target: {fileID: -4042992836072136736, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -4042992836072136736, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
       objectReference: {fileID: 0}
     - target: {fileID: -3722780269238723459, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: -3722780269238723459, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
+      objectReference: {fileID: 0}
     - target: {fileID: -3077557555467048084, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -3077557555467048084, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
       objectReference: {fileID: 0}
     - target: {fileID: -2975598244108025111, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: -2975598244108025111, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
+      objectReference: {fileID: 0}
     - target: {fileID: -1035852033046031554, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -1035852033046031554, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
       objectReference: {fileID: 0}
     - target: {fileID: -524337243061756408, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: -524337243061756408, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
+      objectReference: {fileID: 0}
     - target: {fileID: -501394326267106574, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -501394326267106574, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
       objectReference: {fileID: 0}
     - target: {fileID: -238883520388259681, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: -238883520388259681, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
+      objectReference: {fileID: 0}
     - target: {fileID: -191114318944709191, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -191114318944709191, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
       objectReference: {fileID: 0}
     - target: {fileID: 40622294808304000, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 40622294808304000, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
+      objectReference: {fileID: 0}
     - target: {fileID: 802335537771517691, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 802335537771517691, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Name
@@ -5317,129 +5425,257 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
+      objectReference: {fileID: 0}
     - target: {fileID: 1187105858938862047, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1187105858938862047, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
       objectReference: {fileID: 0}
     - target: {fileID: 1543646567026986294, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 1543646567026986294, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
+      objectReference: {fileID: 0}
     - target: {fileID: 1773220113176631900, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1773220113176631900, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
       objectReference: {fileID: 0}
     - target: {fileID: 1907548983580918868, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 1907548983580918868, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
+      objectReference: {fileID: 0}
     - target: {fileID: 2489330130955420496, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2489330130955420496, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
       objectReference: {fileID: 0}
     - target: {fileID: 2964593120559579888, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 2964593120559579888, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
+      objectReference: {fileID: 0}
     - target: {fileID: 3163987590827546294, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3163987590827546294, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
       objectReference: {fileID: 0}
     - target: {fileID: 3454330174241478843, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 3454330174241478843, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
+      objectReference: {fileID: 0}
     - target: {fileID: 3555857973995126795, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3555857973995126795, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
       objectReference: {fileID: 0}
     - target: {fileID: 3869164023628329570, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 3869164023628329570, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
+      objectReference: {fileID: 0}
     - target: {fileID: 4054023957575969065, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4054023957575969065, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
       objectReference: {fileID: 0}
     - target: {fileID: 4257536438152475563, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 4257536438152475563, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
+      objectReference: {fileID: 0}
     - target: {fileID: 4418726355819098874, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4418726355819098874, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
       objectReference: {fileID: 0}
     - target: {fileID: 4428808403322853943, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 4428808403322853943, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
+      objectReference: {fileID: 0}
     - target: {fileID: 4467503850036118362, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467503850036118362, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
       objectReference: {fileID: 0}
     - target: {fileID: 4549852682921345482, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 4549852682921345482, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
+      objectReference: {fileID: 0}
     - target: {fileID: 4556977887689688318, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4556977887689688318, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
       objectReference: {fileID: 0}
     - target: {fileID: 4615358642854722433, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 4615358642854722433, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
+      objectReference: {fileID: 0}
     - target: {fileID: 5254788319694424507, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5254788319694424507, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
       objectReference: {fileID: 0}
     - target: {fileID: 5270942098424517849, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 5270942098424517849, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
+      objectReference: {fileID: 0}
     - target: {fileID: 5802508653958326729, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5802508653958326729, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
       objectReference: {fileID: 0}
     - target: {fileID: 5845375464428368027, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 5845375464428368027, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
+      objectReference: {fileID: 0}
     - target: {fileID: 6601063626382212608, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6601063626382212608, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
       objectReference: {fileID: 0}
     - target: {fileID: 6609565937051409126, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 6609565937051409126, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
+      objectReference: {fileID: 0}
     - target: {fileID: 7806649547253368739, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7806649547253368739, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
       objectReference: {fileID: 0}
     - target: {fileID: 8198338336735302024, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 8198338336735302024, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
+      objectReference: {fileID: 0}
     - target: {fileID: 8488285776434803170, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8488285776434803170, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
       objectReference: {fileID: 0}
     - target: {fileID: 8507307557589050920, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 8507307557589050920, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
+      objectReference: {fileID: 0}
     - target: {fileID: 8619516659342238290, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8619516659342238290, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
       objectReference: {fileID: 0}
     - target: {fileID: 8869903714218908678, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 8869903714218908678, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
+      objectReference: {fileID: 0}
     - target: {fileID: 8974101708940001927, guid: 84d3da04f7964b844810b716a701066b, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8974101708940001927, guid: 84d3da04f7964b844810b716a701066b, type: 3}
+      propertyPath: m_TagString
+      value: EditorOnly
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5590,17 +5826,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68bcc4c20d8c7fb4f9c13d3a4e7cafca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tractor.InputSystemLerpAnimator
+  source: 0
   inputName: Brake
+  checkableBehaviour: {fileID: 0}
+  variableName: 
+  minValue: 0
+  maxValue: 1
   startPosition: {x: 0, y: 0, z: 0}
   endPosition: {x: 0, y: 0, z: 0}
   startRotation: {x: 0, y: 0, z: 0}
   endRotation: {x: 15, y: 0, z: 0}
-  input:
-    inputName: 
-    normalize: 0
-    useDeadzone: 0
-    deadzone: 0.05
-    inputValue: 0
 --- !u!4 &3506475818254358790 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1398713668636682658, guid: 01bee683caaa19a4dae1e2b3d23b5c58, type: 3}
@@ -5745,17 +5980,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68bcc4c20d8c7fb4f9c13d3a4e7cafca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tractor.InputSystemLerpAnimator
+  source: 0
   inputName: Horn Signal
+  checkableBehaviour: {fileID: 0}
+  variableName: 
+  minValue: 0
+  maxValue: 1
   startPosition: {x: 0, y: 0, z: 0}
   endPosition: {x: 0, y: -0.02, z: 0}
   startRotation: {x: 0, y: 0, z: 0}
   endRotation: {x: 0, y: 0, z: 0}
-  input:
-    inputName: 
-    normalize: 0
-    useDeadzone: 0
-    deadzone: 0.05
-    inputValue: 0
 --- !u!4 &2048985336384274544 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4135160976652501875, guid: 9ede52f8b31ed8e41a2a6464c32b3893, type: 3}
@@ -6410,17 +6644,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68bcc4c20d8c7fb4f9c13d3a4e7cafca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tractor.InputSystemLerpAnimator
+  source: 0
   inputName: Alarm
+  checkableBehaviour: {fileID: 0}
+  variableName: 
+  minValue: 0
+  maxValue: 1
   startPosition: {x: 0, y: 0, z: 0}
   endPosition: {x: 0, y: -0.01, z: 0}
   startRotation: {x: 0, y: 0, z: 0}
   endRotation: {x: 0, y: 0, z: 0}
-  input:
-    inputName: 
-    normalize: 0
-    useDeadzone: 0
-    deadzone: 0.05
-    inputValue: 0
 --- !u!1001 &4047664585974711096
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7285,17 +7518,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68bcc4c20d8c7fb4f9c13d3a4e7cafca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tractor.InputSystemLerpAnimator
+  source: 0
   inputName: Clutch
+  checkableBehaviour: {fileID: 0}
+  variableName: 
+  minValue: 0
+  maxValue: 1
   startPosition: {x: 0, y: 0, z: 0}
   endPosition: {x: 0, y: 0, z: 0}
   startRotation: {x: 0, y: 0, z: 0}
   endRotation: {x: 15, y: 0, z: 0}
-  input:
-    inputName: 
-    normalize: 0
-    useDeadzone: 0
-    deadzone: 0.05
-    inputValue: 0
 --- !u!4 &3167361803954046264 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8991209744102984782, guid: 2b99cb235c29bbb4086821a3316e5f2a, type: 3}
@@ -7828,17 +8060,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68bcc4c20d8c7fb4f9c13d3a4e7cafca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tractor.InputSystemLerpAnimator
+  source: 0
   inputName: Handbrake
+  checkableBehaviour: {fileID: 0}
+  variableName: 
+  minValue: 0
+  maxValue: 1
   startPosition: {x: 0, y: 0, z: 0}
   endPosition: {x: 0, y: 0, z: 0}
   startRotation: {x: 0, y: 0, z: 0}
   endRotation: {x: -30, y: 0, z: 0}
-  input:
-    inputName: 
-    normalize: 0
-    useDeadzone: 0
-    deadzone: 0.05
-    inputValue: 0
 --- !u!4 &4759552350413915187 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2972897594867262972, guid: 74b1b569917aa494e9f903018d842517, type: 3}
@@ -8351,17 +8582,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68bcc4c20d8c7fb4f9c13d3a4e7cafca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tractor.InputSystemLerpAnimator
+  source: 0
   inputName: Brake
+  checkableBehaviour: {fileID: 0}
+  variableName: 
+  minValue: 0
+  maxValue: 1
   startPosition: {x: 0, y: 0, z: 0}
   endPosition: {x: 0, y: 0, z: 0}
   startRotation: {x: 0, y: 0, z: 0}
   endRotation: {x: 15, y: 0, z: 0}
-  input:
-    inputName: 
-    normalize: 0
-    useDeadzone: 0
-    deadzone: 0.05
-    inputValue: 0
 --- !u!1001 &8954041385663936506
 PrefabInstance:
   m_ObjectHideFlags: 0

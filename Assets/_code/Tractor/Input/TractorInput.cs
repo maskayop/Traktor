@@ -122,6 +122,24 @@ namespace Tractor
         [SerializeField] string setCamera4InputName;
         CustomInput setCamera4_Input;
 
+        [Header("Гидравлика — Правый задний")]
+        [SerializeField] string hydroRightBackFInputName;
+        CustomInput hydroRightBackF_Input;
+        [SerializeField] string hydroRightBackBInputName;
+        CustomInput hydroRightBackB_Input;
+
+        [Header("Гидравлика — Правый боковой")]
+        [SerializeField] string hydroRightSideFInputName;
+        CustomInput hydroRightSideF_Input;
+        [SerializeField] string hydroRightSideBInputName;
+        CustomInput hydroRightSideB_Input;
+
+        [Header("Гидравлика — Левый")]
+        [SerializeField] string hydroLeftFInputName;
+        CustomInput hydroLeftF_Input;
+        [SerializeField] string hydroLeftBInputName;
+        CustomInput hydroLeftB_Input;
+
         // ---
 
         RCCP_CarController vehicle;
@@ -210,6 +228,13 @@ namespace Tractor
             setCamera2_Input = inputController?.GetInputByName(setCamera2InputName);
             setCamera3_Input = inputController?.GetInputByName(setCamera3InputName);
             setCamera4_Input = inputController?.GetInputByName(setCamera4InputName);
+
+            hydroRightBackF_Input = inputController?.GetInputByName(hydroRightBackFInputName);
+            hydroRightBackB_Input = inputController?.GetInputByName(hydroRightBackBInputName);
+            hydroRightSideF_Input = inputController?.GetInputByName(hydroRightSideFInputName);
+            hydroRightSideB_Input = inputController?.GetInputByName(hydroRightSideBInputName);
+            hydroLeftF_Input = inputController?.GetInputByName(hydroLeftFInputName);
+            hydroLeftB_Input = inputController?.GetInputByName(hydroLeftBInputName);
         }
 
         public void Init(TractorController INtractorMain, TractorGearbox INtractorGearbox, TractorEngine INtractorEngine,
@@ -304,6 +329,9 @@ namespace Tractor
 
             //Камеры
             SetCamera();
+
+            //Гидравлика
+            SetHydraulics();
         }
 
         void SetSteer()
@@ -626,6 +654,26 @@ namespace Tractor
             if (setCamera4_Input != null)
                 if (setCamera4_Input.inputValue != 0)
                     tractorCameraController?.SetGameCameraContainer(3);
+        }
+
+        void SetHydraulics()
+        {
+            if (tractorTrailer == null) return;
+
+            // Правый задний
+            tractorTrailer.SetHydraulicInput("hydroRightBack",
+                hydroRightBackF_Input != null ? hydroRightBackF_Input.inputValue : 0f,
+                hydroRightBackB_Input != null ? hydroRightBackB_Input.inputValue : 0f);
+
+            // Правый боковой
+            tractorTrailer.SetHydraulicInput("hydroRightSide",
+                hydroRightSideF_Input != null ? hydroRightSideF_Input.inputValue : 0f,
+                hydroRightSideB_Input != null ? hydroRightSideB_Input.inputValue : 0f);
+
+            // Левый
+            tractorTrailer.SetHydraulicInput("hydroLeft",
+                hydroLeftF_Input != null ? hydroLeftF_Input.inputValue : 0f,
+                hydroLeftB_Input != null ? hydroLeftB_Input.inputValue : 0f);
         }
     }
 }

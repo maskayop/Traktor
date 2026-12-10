@@ -18,11 +18,20 @@ namespace Tractor
         RCCP_TrailerController lastTrailer;
         PlowFieldPainter lastField;
 
+        [Header("Гидравлика (абстрактные цилиндры)")]
+        public float hydraulicSpeed = 0.5f;
+        [Range(-1f, 1f)] public float hydroRightBack = 0f;
+        [Range(-1f, 1f)] public float hydroRightSide = 0f;
+        [Range(-1f, 1f)] public float hydroLeft = 0f;
+
         public bool HasVariable(string conditionName)
         {
             switch (conditionName)
             {
                 case "hasTrailer":
+                case "hydroRightBack":
+                case "hydroRightSide":
+                case "hydroLeft":
                     return true;
                 default:
                     return false;
@@ -35,15 +44,37 @@ namespace Tractor
             {
                 case "hasTrailer":
                     return HasTrailer() ? 1f : 0f;
+                case "hydroRightBack": return hydroRightBack;
+                case "hydroRightSide": return hydroRightSide;
+                case "hydroLeft": return hydroLeft;
                 default:
                     Debug.LogWarning($"TractorTrailer: неизвестная переменная {conditionName}");
                     return 0f;
             }
         }
 
-        public void Init(RCCP_CarController car)
+        // Поля для инпутов (0…1)
+        float hydroRightBackF, hydroRightBackB;
+        float hydroRightSideF, hydroRightSideB;
+        float hydroLeftF, hydroLeftB;
+
+        public void SetHydraulicInput(string name, float forward, float backward)
         {
-            carController = car;
+            switch (name)
+            {
+                case "hydroRightBack":
+                    hydroRightBackF = Mathf.Clamp01(forward);
+                    hydroRightBackB = Mathf.Clamp01(backward);
+                    break;
+                case "hydroRightSide":
+                    hydroRightSideF = Mathf.Clamp01(forward);
+                    hydroRightSideB = Mathf.Clamp01(backward);
+                    break;
+                case "hydroLeft":
+                    hydroLeftF = Mathf.Clamp01(forward);
+                    hydroLeftB = Mathf.Clamp01(backward);
+                    break;
+            }
         }
 
         void Update()
@@ -53,6 +84,12 @@ namespace Tractor
             CheckTrailer();
             CheckAutoDetach();
             UpdatePlowField();
+            IntegrateHydraulics();
+        }
+
+        public void Init(RCCP_CarController car)
+        {
+            carController = car;
         }
 
         void CheckTrailer()
@@ -82,12 +119,13 @@ namespace Tractor
             {
                 var plow = currentTrailer.GetComponent<Plow>();
                 if (plow != null)
+                {
                     plow.SetFieldPainter(null);
+                    plow.SetTrailer(null);
+                }
             }
 
             currentTrailer?.DetachTrailer();
-
-            // Явный сброс состояния плуга
             isPlow = false;
             lastField = null;
         }
@@ -99,7 +137,10 @@ namespace Tractor
             {
                 var plow = currentTrailer.GetComponent<Plow>();
                 if (plow != null)
+                {
                     plow.SetFieldPainter(null);
+                    plow.SetTrailer(null);
+                }
 
                 currentTrailer.DetachTrailer();
                 currentTrailer = null;
@@ -145,7 +186,6 @@ namespace Tractor
 
         void UpdatePlowField()
         {
-            // Смена прицепа — обновляем isPlow и сразу назначаем поле
             if (currentTrailer != lastTrailer)
             {
                 lastTrailer = currentTrailer;
@@ -156,7 +196,10 @@ namespace Tractor
                     var activeField = ExercisesController.Instance?.GetActiveField();
                     var plow = currentTrailer.GetComponent<Plow>();
                     if (plow != null)
+                    {
                         plow.SetFieldPainter(activeField);
+                        plow.SetTrailer(this);
+                    }
                     lastField = activeField;
                 }
                 else
@@ -179,6 +222,19 @@ namespace Tractor
                         plow.SetFieldPainter(activeField);
                 }
             }
+        }
+
+        void IntegrateHydraulics()
+        {
+            hydroRightBack = IntegrateAxis(hydroRightBack, hydroRightBackF, hydroRightBackB);
+            hydroRightSide = IntegrateAxis(hydroRightSide, hydroRightSideF, hydroRightSideB);
+            hydroLeft = IntegrateAxis(hydroLeft, hydroLeftF, hydroLeftB);
+        }
+
+        float IntegrateAxis(float current, float forward, float backward)
+        {
+            float speed = forward - backward; // F = +1, B = −1, оба = 0, отпущено = 0
+            return Mathf.Clamp(current + speed * hydraulicSpeed * Time.deltaTime, -1f, 1f);
         }
     }
 }
