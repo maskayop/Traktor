@@ -7,6 +7,12 @@ namespace Tractor
         [Header("Автоотцепка")]
         public float autoDetachAngle = 90f;
 
+        [Header("Гидравлика (абстрактные цилиндры)")]
+        public float hydraulicSpeed = 0.5f;
+        [Range(-1f, 1f)] public float hydroRightBack = 0f;
+        [Range(-1f, 1f)] public float hydroRightSide = 0f;
+        [Range(-1f, 1f)] public float hydroLeft = 0f;
+
         RCCP_CarController carController;
         RCCP_TrailerController currentTrailer;
 
@@ -14,68 +20,16 @@ namespace Tractor
         public bool HasTrailer() => currentTrailer != null;
 
         bool isPlow = false;
-
         RCCP_TrailerController lastTrailer;
         PlowFieldPainter lastField;
 
-        [Header("Гидравлика (абстрактные цилиндры)")]
-        public float hydraulicSpeed = 0.5f;
-        [Range(-1f, 1f)] public float hydroRightBack = 0f;
-        [Range(-1f, 1f)] public float hydroRightSide = 0f;
-        [Range(-1f, 1f)] public float hydroLeft = 0f;
-
-        public bool HasVariable(string conditionName)
-        {
-            switch (conditionName)
-            {
-                case "hasTrailer":
-                case "hydroRightBack":
-                case "hydroRightSide":
-                case "hydroLeft":
-                    return true;
-                default:
-                    return false;
-            }
-        }
-
-        public float GetVariableValue(string conditionName)
-        {
-            switch (conditionName)
-            {
-                case "hasTrailer":
-                    return HasTrailer() ? 1f : 0f;
-                case "hydroRightBack": return hydroRightBack;
-                case "hydroRightSide": return hydroRightSide;
-                case "hydroLeft": return hydroLeft;
-                default:
-                    Debug.LogWarning($"TractorTrailer: неизвестная переменная {conditionName}");
-                    return 0f;
-            }
-        }
-
-        // Поля для инпутов (0…1)
         float hydroRightBackF, hydroRightBackB;
         float hydroRightSideF, hydroRightSideB;
         float hydroLeftF, hydroLeftB;
 
-        public void SetHydraulicInput(string name, float forward, float backward)
-        {
-            switch (name)
-            {
-                case "hydroRightBack":
-                    hydroRightBackF = Mathf.Clamp01(forward);
-                    hydroRightBackB = Mathf.Clamp01(backward);
-                    break;
-                case "hydroRightSide":
-                    hydroRightSideF = Mathf.Clamp01(forward);
-                    hydroRightSideB = Mathf.Clamp01(backward);
-                    break;
-                case "hydroLeft":
-                    hydroLeftF = Mathf.Clamp01(forward);
-                    hydroLeftB = Mathf.Clamp01(backward);
-                    break;
-            }
-        }
+        // ============================================================
+        // UNITY-МЕТОДЫ
+        // ============================================================
 
         void Update()
         {
@@ -87,10 +41,18 @@ namespace Tractor
             IntegrateHydraulics();
         }
 
+        // ============================================================
+        // ИНИЦИАЛИЗАЦИЯ
+        // ============================================================
+
         public void Init(RCCP_CarController car)
         {
             carController = car;
         }
+
+        // ============================================================
+        // ПРИЦЕП (обнаружение, автоотцепка, отцепление)
+        // ============================================================
 
         void CheckTrailer()
         {
@@ -132,7 +94,6 @@ namespace Tractor
 
         public void ForceDetachTrailer()
         {
-            // Сначала пробуем через currentTrailer
             if (currentTrailer != null)
             {
                 var plow = currentTrailer.GetComponent<Plow>();
@@ -144,14 +105,11 @@ namespace Tractor
 
                 currentTrailer.DetachTrailer();
                 currentTrailer = null;
-
-                // Явный сброс состояния плуга
                 isPlow = false;
                 lastField = null;
                 return;
             }
 
-            // Если currentTrailer уже null, ищем через RCCP-менеджер
             if (carController != null &&
                 carController.OtherAddonsManager != null &&
                 carController.OtherAddonsManager.TrailAttacher != null)
@@ -166,7 +124,6 @@ namespace Tractor
                     attached.DetachTrailer();
                     carController.OtherAddonsManager.TrailAttacher.attachedTrailer = null;
 
-                    // Явный сброс состояния плуга
                     isPlow = false;
                     lastField = null;
                 }
@@ -174,6 +131,16 @@ namespace Tractor
         }
 
         public bool IsPlow() => isPlow;
+
+        public Plow GetPlow()
+        {
+            if (currentTrailer == null) return null;
+            return currentTrailer.GetComponent<Plow>();
+        }
+
+        // ============================================================
+        // ПОЛЕ (назначение плугу)
+        // ============================================================
 
         public void SetFieldForPlow(PlowFieldPainter painter)
         {
@@ -210,7 +177,6 @@ namespace Tractor
                 return;
             }
 
-            // Если прицеп — плуг, следим за сменой активного поля
             if (isPlow)
             {
                 var activeField = ExercisesController.Instance?.GetActiveField();
@@ -224,6 +190,29 @@ namespace Tractor
             }
         }
 
+        // ============================================================
+        // ГИДРАВЛИКА
+        // ============================================================
+
+        public void SetHydraulicInput(string name, float forward, float backward)
+        {
+            switch (name)
+            {
+                case "hydroRightBack":
+                    hydroRightBackF = Mathf.Clamp01(forward);
+                    hydroRightBackB = Mathf.Clamp01(backward);
+                    break;
+                case "hydroRightSide":
+                    hydroRightSideF = Mathf.Clamp01(forward);
+                    hydroRightSideB = Mathf.Clamp01(backward);
+                    break;
+                case "hydroLeft":
+                    hydroLeftF = Mathf.Clamp01(forward);
+                    hydroLeftB = Mathf.Clamp01(backward);
+                    break;
+            }
+        }
+
         void IntegrateHydraulics()
         {
             hydroRightBack = IntegrateAxis(hydroRightBack, hydroRightBackF, hydroRightBackB);
@@ -233,8 +222,41 @@ namespace Tractor
 
         float IntegrateAxis(float current, float forward, float backward)
         {
-            float speed = forward - backward; // F = +1, B = −1, оба = 0, отпущено = 0
+            float speed = forward - backward;
             return Mathf.Clamp(current + speed * hydraulicSpeed * Time.deltaTime, -1f, 1f);
+        }
+
+        // ============================================================
+        // ICheckable
+        // ============================================================
+
+        public bool HasVariable(string conditionName)
+        {
+            switch (conditionName)
+            {
+                case "hasTrailer":
+                case "hydroRightBack":
+                case "hydroRightSide":
+                case "hydroLeft":
+                    return true;
+                default:
+                    return false;
+            }
+        }
+
+        public float GetVariableValue(string conditionName)
+        {
+            switch (conditionName)
+            {
+                case "hasTrailer":
+                    return HasTrailer() ? 1f : 0f;
+                case "hydroRightBack": return hydroRightBack;
+                case "hydroRightSide": return hydroRightSide;
+                case "hydroLeft": return hydroLeft;
+                default:
+                    Debug.LogWarning($"TractorTrailer: неизвестная переменная {conditionName}");
+                    return 0f;
+            }
         }
     }
 }

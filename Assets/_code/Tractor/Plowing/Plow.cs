@@ -13,7 +13,74 @@ namespace Tractor
         [Range(0f, 1f)] public float widthSwingBeam = 0.5f;
         [Range(0f, 1f)] public float wheelArm = 0.5f;
 
+        [Header("Сопротивление")]
+        public float baseResistance = 5000f;
+        public float speedFactor = 0.5f;
+
         TractorTrailer trailer;
+
+        // ============================================================
+        // UNITY-МЕТОДЫ
+        // ============================================================
+
+        void Update()
+        {
+            if (trailer == null) return; // отцеплен — значения замирают
+
+            float rightBack = trailer.GetVariableValue("hydroRightBack");
+            float rightSide = trailer.GetVariableValue("hydroRightSide");
+            float left = trailer.GetVariableValue("hydroLeft");
+
+            hitchCarriage = (rightBack + 1f) / 2f;
+            widthSwingBeam = (rightSide + 1f) / 2f;
+            wheelArm = (left + 1f) / 2f;
+        }
+
+        // ============================================================
+        // ПУБЛИЧНЫЕ МЕТОДЫ (управление)
+        // ============================================================
+
+        public void SetFieldPainter(PlowFieldPainter painter)
+        {
+            for (int i = 0; i < plowBrushes.Count; i++)
+                if (plowBrushes[i] != null)
+                    plowBrushes[i].SetFieldPainter(painter);
+        }
+
+        public void SetTrailer(TractorTrailer t)
+        {
+            trailer = t;
+        }
+
+        // ============================================================
+        // СОПРОТИВЛЕНИЕ
+        // ============================================================
+
+        public float GetTotalPenetration()
+        {
+            if (plowBrushes.Count == 0) return 0f;
+
+            float sum = 0f;
+            for (int i = 0; i < plowBrushes.Count; i++)
+                if (plowBrushes[i] != null)
+                    sum += plowBrushes[i].PenetrationFactor;
+
+            return sum / plowBrushes.Count;
+        }
+
+        public float GetResistanceForce(float speed)
+        {
+            float penetration = GetTotalPenetration();
+            if (penetration <= 0f) return 0f;
+
+            // Сопротивление растёт со скоростью (линейно или квадратично)
+            float speedResistance = 1f + speed * speedFactor;
+            return baseResistance * penetration * speedResistance;
+        }
+
+        // ============================================================
+        // ICheckable
+        // ============================================================
 
         public bool HasVariable(string conditionName)
         {
@@ -39,33 +106,6 @@ namespace Tractor
                     Debug.LogWarning($"Plow: неизвестная переменная {conditionName}");
                     return 0f;
             }
-        }
-
-        void Update()
-        {
-            if (trailer == null) return; // отцеплен — значения замирают
-
-            // Читаем гидравлику из TractorTrailer и преобразуем в 0…1
-            float rightBack = trailer.GetVariableValue("hydroRightBack");     // −1…+1
-            float rightSide = trailer.GetVariableValue("hydroRightSide");     // −1…+1
-            float left = trailer.GetVariableValue("hydroLeft");               // −1…+1
-
-            // Преобразуем −1…+1 в 0…1
-            hitchCarriage = (rightBack + 1f) / 2f;
-            widthSwingBeam = (rightSide + 1f) / 2f;
-            wheelArm = (left + 1f) / 2f;
-        }
-
-        public void SetFieldPainter(PlowFieldPainter painter)
-        {
-            for (int i = 0; i < plowBrushes.Count; i++)
-                if (plowBrushes[i] != null)
-                    plowBrushes[i].SetFieldPainter(painter);
-        }
-
-        public void SetTrailer(TractorTrailer t)
-        {
-            trailer = t;
         }
     }
 }

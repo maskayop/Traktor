@@ -25,8 +25,8 @@ namespace Tractor
         public float clutch;
 
         [Header("Ручник")]
-        public WheelCollider[] handbrakeWheels;   // задние колёса
-        public float handbrakeTorque = 50000f;    // сила ручника в Нм
+        public WheelCollider[] handbrakeWheels;
+        public float handbrakeTorque = 50000f;
 
         RCCP_CarController carController;
         public RCCP_CarController CarController { get { return carController; } }
@@ -38,6 +38,152 @@ namespace Tractor
         public PointController PointController { get { return pointController; } set { pointController = value; } }
 
         GameController gameController;
+
+        // ============================================================
+        // UNITY-МЕТОДЫ
+        // ============================================================
+
+        void Start()
+        {
+            tractorInput.Init(this, tractorGearbox, tractorEngine, tractorLights, tractorAudio, tractorTrailer, tractorCameraController);
+            tractorGearbox.Init(tractorInput);
+            tractorEngine.Init(tractorInput, tractorGearbox);
+            tractorLights.Init(tractorInput, tractorEngine);
+            tractorAudio.Init(tractorInput, tractorEngine);
+
+            carController = tractorInput.RCCP_Vehicle;
+            tractorTrailer.Init(carController);
+
+            gameController = GameController.Instance;
+            gameController.SetTractorController(this);
+        }
+
+        void Update()
+        {
+            if (!carController)
+                return;
+
+            speed = carController.speed;
+            RPM = carController.engineRPM;
+        }
+
+        void FixedUpdate()
+        {
+            ApplyHandbrake();
+            ApplyPlowResistance();
+        }
+
+        // ============================================================
+        // РУЧНИК
+        // ============================================================
+
+        void ApplyHandbrake()
+        {
+            if (handbrakeWheels == null) return;
+
+            float torque = isHandbrake ? handbrakeTorque : 0f;
+
+            foreach (var wheel in handbrakeWheels)
+            {
+                if (wheel != null)
+                    wheel.brakeTorque = torque;
+            }
+        }
+
+        public void SetHandbrake(bool state)
+        {
+            isHandbrake = state;
+        }
+
+        // ============================================================
+        // СОПРОТИВЛЕНИЕ ПЛУГА
+        // ============================================================
+
+        void ApplyPlowResistance()
+        {
+            if (tractorTrailer == null || carController == null) return;
+
+            Plow plow = tractorTrailer.GetPlow();
+            if (plow == null) return;
+
+            float speed = Mathf.Abs(carController.speed);
+            float resistance = plow.GetResistanceForce(speed);
+            if (resistance <= 0f) return;
+
+            Rigidbody rb = carController.GetComponent<Rigidbody>();
+            if (rb == null) return;
+
+            Vector3 dragDirection = -rb.linearVelocity.normalized;
+            if (dragDirection.sqrMagnitude > 0.001f)
+                rb.AddForce(dragDirection * resistance, ForceMode.Force);
+        }
+
+        // ============================================================
+        // ПРИЦЕП
+        // ============================================================
+
+        public bool HasTrailer()
+        {
+            if (!tractorTrailer)
+                return false;
+
+            return tractorTrailer.CurrentTrailer != null;
+        }
+
+        public void DetachTrailer()
+        {
+            tractorTrailer?.DetachTrailer();
+        }
+
+        public void ForceDetachTrailer()
+        {
+            tractorTrailer?.ForceDetachTrailer();
+        }
+
+        // ============================================================
+        // УПРАВЛЕНИЕ ТРАКТОРОМ
+        // ============================================================
+
+        public void ResetTractor()
+        {
+            if (!tractorEngine || !tractorGearbox)
+                return;
+
+            tractorEngine.ResetEngine();
+            tractorGearbox.ResetGearbox();
+        }
+
+        public void PlaceTractor(Transform t)
+        {
+            RCCP.Transport(carController, t.position, t.rotation);
+        }
+
+        public MonoBehaviour GetMonoBehaviour(TractorBehavior tractorBehavior)
+        {
+            switch (tractorBehavior)
+            {
+                case TractorBehavior.Main:
+                    return this;
+                case TractorBehavior.Gearbox:
+                    return tractorGearbox;
+                case TractorBehavior.Engine:
+                    return tractorEngine;
+                case TractorBehavior.Lights:
+                    return tractorLights;
+                case TractorBehavior.Audio:
+                    return tractorAudio;
+                case TractorBehavior.RoadDetector:
+                    return roadDetector;
+                case TractorBehavior.Trailer:
+                    return tractorTrailer;
+                default:
+                    return null;
+            }
+        }
+
+        // ============================================================
+        // ICheckable
+        // ============================================================
 
         public bool HasVariable(string conditionName)
         {
@@ -77,103 +223,6 @@ namespace Tractor
                     Debug.LogWarning($"Неизвестное условие: {conditionName}");
                     return 0f;
             }
-        }
-
-        void Start()
-        {
-            tractorInput.Init(this, tractorGearbox, tractorEngine, tractorLights, tractorAudio, tractorTrailer, tractorCameraController);
-            tractorGearbox.Init(tractorInput);
-            tractorEngine.Init(tractorInput, tractorGearbox);
-            tractorLights.Init(tractorInput, tractorEngine);
-            tractorAudio.Init(tractorInput, tractorEngine);
-
-            carController = tractorInput.RCCP_Vehicle;
-            tractorTrailer.Init(carController);
-
-            gameController = GameController.Instance;
-            gameController.SetTractorController(this);
-        }
-
-        void Update()
-        {
-            if (!carController)
-                return;
-
-            speed = carController.speed;
-            RPM = carController.engineRPM;
-        }
-
-        void FixedUpdate()
-        {
-            if (handbrakeWheels == null) return;
-
-            float torque = isHandbrake ? handbrakeTorque : 0f;
-
-            foreach (var wheel in handbrakeWheels)
-            {
-                if (wheel != null)
-                    wheel.brakeTorque = torque;
-            }
-        }
-
-        public MonoBehaviour GetMonoBehaviour(TractorBehavior tractorBehavior)
-        {
-            switch (tractorBehavior)
-            {
-                case TractorBehavior.Main:
-                    return this;
-                case TractorBehavior.Gearbox:
-                    return tractorGearbox;
-                case TractorBehavior.Engine:
-                    return tractorEngine;
-                case TractorBehavior.Lights:
-                    return tractorLights;
-                case TractorBehavior.Audio:
-                    return tractorAudio;
-                case TractorBehavior.RoadDetector:
-                    return roadDetector;
-                case TractorBehavior.Trailer:
-                    return tractorTrailer;
-                default:
-                    return null;
-            }
-        }
-
-        public void ResetTractor()
-        {
-            if (!tractorEngine || !tractorGearbox)
-                return;
-
-            tractorEngine.ResetEngine();
-            tractorGearbox.ResetGearbox();
-        }
-
-        public void PlaceTractor(Transform t)
-        {
-            RCCP.Transport(carController, t.position, t.rotation);
-        }
-
-        public void SetHandbrake(bool state)
-        {
-            isHandbrake = state;
-        }
-
-        public bool HasTrailer()
-        {
-            if (!tractorTrailer)
-                return false;
-
-            return tractorTrailer.CurrentTrailer != null;
-        }
-
-        public void DetachTrailer()
-        {
-            tractorTrailer?.DetachTrailer();
-        }
-
-        public void ForceDetachTrailer()
-        {
-            tractorTrailer?.ForceDetachTrailer();
         }
     }
 }

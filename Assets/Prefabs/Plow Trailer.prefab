@@ -128,7 +128,7 @@ Transform:
   m_GameObject: {fileID: 6047883054108014115}
   serializedVersion: 2
   m_LocalRotation: {x: -0.00000005960466, y: 0.00000008940697, z: -4.618586e-15, w: -1}
-  m_LocalPosition: {x: 0.68774414, y: 0.12, z: 0.72216797}
+  m_LocalPosition: {x: 0.68774414, y: 0.14, z: 0.72216797}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -143,7 +143,7 @@ WheelCollider:
   m_GameObject: {fileID: 6047883054108014115}
   serializedVersion: 2
   m_Center: {x: 0, y: 0.15, z: 0}
-  m_Radius: 0.196
+  m_Radius: 0.25
   m_SuspensionSpring:
     spring: 35000
     damper: 4500
@@ -249,7 +249,7 @@ ConfigurableJoint:
   serializedVersion: 4
   m_ConnectedBody: {fileID: 0}
   m_ConnectedArticulationBody: {fileID: 0}
-  m_Anchor: {x: -0.00009943716, y: 0.38, z: 2.340088}
+  m_Anchor: {x: -0.00009943716, y: 0.38, z: 2.572998}
   m_Axis: {x: 1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 0
   m_ConnectedAnchor: {x: 0, y: 0, z: 0}
@@ -405,6 +405,8 @@ MonoBehaviour:
   hitchCarriage: 0.5
   widthSwingBeam: 0.5
   wheelArm: 0.5
+  baseResistance: 100000
+  speedFactor: 0.4
 --- !u!1 &6963129072721723652
 GameObject:
   m_ObjectHideFlags: 0
@@ -517,7 +519,7 @@ WheelCollider:
   m_GameObject: {fileID: 7470415172178497925}
   serializedVersion: 2
   m_Center: {x: 0, y: 0.15, z: 0}
-  m_Radius: 0.196
+  m_Radius: 0.2
   m_SuspensionSpring:
     spring: 35000
     damper: 4500
@@ -873,7 +875,7 @@ MonoBehaviour:
   maxValue: 1
   startPosition: {x: 0.01464841, y: -0.03445702, z: -0.1376953}
   endPosition: {x: 0.01464841, y: -0.03445702, z: -0.1376953}
-  startRotation: {x: 2, y: -6.666, z: 0}
+  startRotation: {x: 4, y: -6.666, z: 0}
   endRotation: {x: -20, y: -6.666, z: 0}
 --- !u!114 &7553073742485916579 stripped
 MonoBehaviour:

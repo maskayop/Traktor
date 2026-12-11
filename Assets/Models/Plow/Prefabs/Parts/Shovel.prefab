@@ -180,7 +180,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tractor.PlowBrush
   fieldPainter: {fileID: 0}
-  brushRadius: 0.14
+  brushRadius: 1
+  maxDistance: 0.7
+  minDistance: 0.2
   groundLayer:
     serializedVersion: 2
     m_Bits: 8192
